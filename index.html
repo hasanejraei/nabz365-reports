@@ -61,7 +61,7 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 40px}
 const fa=n=>n==null?'نامعلوم':Number(n).toLocaleString('fa-IR');
 const med=a=>{a=[...a].sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 let D=null,tab='today';
-const TABS=[['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['items','کاوشگر محتوا'],['analysis','تحلیل‌ها'],['methods','روش و تعریف‌ها']];
+const TABS=[['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['instagram','اینستاگرام'],['items','کاوشگر محتوا'],['analysis','تحلیل‌ها'],['methods','روش و تعریف‌ها']];
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(){
  const pw=document.getElementById('pw').value,err=document.getElementById('pwerr');
@@ -78,7 +78,7 @@ async function unlock(){
 }
 function render(){
  document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${t}</button>`).join('');
- ({today,daily,weekly,monthly,channels,items,analysis,methods}[tab])();
+ ({today,daily,weekly,monthly,channels,instagram,items,analysis,methods}[tab])();
 }
 const app=()=>document.getElementById('app');
 function cards(list){return `<div class="grid">${list.map(([v,l])=>`<div class="card"><div class="big">${v}</div><div class="lbl">${l}</div></div>`).join('')}</div>`}
@@ -125,6 +125,14 @@ function channels(){
  }
  app().innerHTML=h+`</div><div class="note">Trusty Times پیش‌نمایش عمومی ندارد؛ از بیرون نامرئی است و عددهایش نامعلوم‌اند، نه صفر. پیوند بیوی Banker و Petro با نشانی‌هایی که اول داده شد نمی‌خواند؛ اینستاگرام تا تأیید حسن متوقف است.</div>`;
 }
+function instagram(){
+ const ig=D.instagram||[];
+ let h=`<h2>اینستاگرام، برداشت عمومی ${fa(D.instagram_observed||'')}</h2><p class="lbl">دنبال‌کننده‌ها جمع ناخالص‌اند و هم‌پوشانی صفحه‌ها اندازه‌گیری نشده؛ عدد یکتا نیست.</p><table><tr><th>صفحه</th><th>دنبال‌کننده</th><th>پست</th><th>میانهٔ لایک ۶ پست اخیر</th><th>بهترین پست اخیر</th></tr>`;
+ for(const p of ig){const likes=p.recent.map(r=>r[2]);h+=`<tr><td>${p.brand} <span dir="ltr">${p.handle}</span>${p.verified?' ✓':''}</td><td>${fa(p.followers)}</td><td>${fa(p.posts)}</td><td>${fa(med(likes))}</td><td>${fa(Math.max(...likes))} لایک</td></tr>`}
+ h+=`</table><div class="note">ریل‌های پروندهٔ تراستی جهش اصلی‌اند: Petro ‏۸۶ و Trusty ‏۵۴ لایک، در برابر میانهٔ تک‌رقمی بقیه. دسترسی، ذخیره و اشتراک‌گذاری از بیرون دیده نمی‌شود و در این جدول نیست.</div>`;
+ app().innerHTML=h;
+}
+
 function items(){
  app().innerHTML=`<h2>کاوشگر محتوا</h2><div class="filters">
  <input id="q" placeholder="جست‌وجو در موضوع…" oninput="drawItems()">
