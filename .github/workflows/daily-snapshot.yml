@@ -1,7 +1,7 @@
 name: daily-telegram-snapshot
 on:
   schedule:
-    - cron: "30 20 * * *" # 00:00 Asia/Tehran
+    - cron: "*/5 * * * *" # every 5 minutes
   workflow_dispatch:
 permissions:
   contents: write
