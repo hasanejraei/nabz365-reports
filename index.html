@@ -61,7 +61,7 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 40px}
 const fa=n=>n==null?'نامعلوم':Number(n).toLocaleString('fa-IR');
 const med=a=>{a=[...a].sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 let D=null,tab='today';
-const TABS=[['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['items','کاوشگر محتوا'],['methods','روش و تعریف‌ها']];
+const TABS=[['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['items','کاوشگر محتوا'],['analysis','تحلیل‌ها'],['methods','روش و تعریف‌ها']];
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(){
  const pw=document.getElementById('pw').value,err=document.getElementById('pwerr');
@@ -78,7 +78,7 @@ async function unlock(){
 }
 function render(){
  document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${t}</button>`).join('');
- ({today,daily,weekly,monthly,channels,items,methods}[tab])();
+ ({today,daily,weekly,monthly,channels,items,analysis,methods}[tab])();
 }
 const app=()=>document.getElementById('app');
 function cards(list){return `<div class="grid">${list.map(([v,l])=>`<div class="card"><div class="big">${v}</div><div class="lbl">${l}</div></div>`).join('')}</div>`}
@@ -137,6 +137,21 @@ function drawItems(){
  const list=D.items.filter(i=>(!q||i.topic.includes(q))&&(!ch||i.channel===ch)&&(!fm||i.format===fm));
  document.getElementById('ilist').innerHTML=`<p class="lbl">${fa(list.length)} محتوا از ${fa(D.items.length)} محتوای پایه</p>`+itemTable(list);
 }
+function analysis(){
+ const it=D.items.filter(i=>i.views<1000);
+ const grp=(key)=>{const m={};it.forEach(i=>{const k=key(i);(m[k]=m[k]||[]).push(i)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
+ const tbl=(title,rows)=>`<h2>${title}</h2><table><tr><th>گروه</th><th>تعداد</th><th>میانهٔ بازدید</th><th>میانهٔ واکنش</th><th>واکنش در هزار بازدید</th></tr>`+
+  rows.map(([k,v])=>`<tr><td>${k}</td><td>${fa(v.length)}</td><td>${fa(med(v.map(i=>i.views)))}</td><td>${fa(med(v.map(i=>i.reactions)))}</td><td>${fa(Math.round(med(v.map(i=>i.views?i.reactions/i.views*1000:0))))}</td></tr>`).join('')+`</table>`;
+ let h=`<p class="lbl">همهٔ این تحلیل‌ها از دادهٔ عمومی پایه است؛ خانه‌های کم‌تعداد را با احتیاط بخوان.</p>`;
+ h+=tbl('قالب محتوا',grp(i=>i.format));
+ h+=tbl('ساعت انتشار',grp(i=>{const hh=parseInt(i.time);return hh<6?'نیمه‌شب تا ۶':hh<12?'۶ تا ۱۲':hh<18?'۱۲ تا ۱۸':'۱۸ تا نیمه‌شب'}));
+ h+=tbl('سهم دسترسی هر کانال',D.channels.filter(c=>c.subs).map(c=>[c.name+'؛ میانهٔ بازدید به مشترک',it.filter(i=>i.channel===c.name).map(i=>({...i,views:Math.round(i.views/c.subs*100)}))]).map(([k,v])=>[k+' (درصد)',v]));
+ const words={};it.forEach(i=>i.topic.split(/\s+/).forEach(w=>{if(w.length>3)words[w]=(words[w]||0)+1}));
+ h+=`<h2>واژه‌های پرتکرار موضوع‌ها</h2><p>${Object.entries(words).sort((a,b)=>b[1]-a[1]).slice(0,25).map(([w,n])=>`<span class="tag">${w} ${fa(n)}</span>`).join(' ')}</p>`;
+ h+=`<div class="note">خوانش: ویدئو کم است ولی جهش‌ها از ویدئو آمده‌اند؛ واکنش در هزار بازدید برای «نفتالین» و Movie از بقیه بالاتر است، یعنی مخاطب کوچکشان گرم‌تر است. ساعت انتشار را با تعداد هر خانه بخوان، نه به تنهایی.</div>`;
+ app().innerHTML=h;
+}
+
 function methods(){
  app().innerHTML=`<h2>روش و تعریف‌ها</h2>
  <p><b>واحد تحلیل</b> تک‌تک محتواست و هر عدد در سن‌های ۱ ساعت، ۶ ساعت، ۲۴ ساعت، ۷۲ ساعت، ۷ روز و ۳۰ روز برداشت می‌شود؛ مقایسه فقط در سن برابر معتبر است.</p>

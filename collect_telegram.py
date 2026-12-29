@@ -60,7 +60,25 @@ def main():
         return 1
     from crypto_bundle import encrypt, decrypt
     bundle_obj = decrypt(json.load(open(OUT)), password)
-    bundle_obj["snapshots"]["snapshots"].append({"observed_at_utc": now, "channels": rows})
+    # Delta storage: at a 10-minute cadence most items do not change between
+    # runs, so only changed subscriber counts and item figures are appended.
+    last = bundle_obj.setdefault("last_state", {})
+    changes = []
+    for r in rows:
+        prev = last.get(r["handle"], {})
+        entry = {"handle": r["handle"]}
+        if prev.get("subscribers") != r["subscribers"]:
+            entry["subscribers"] = r["subscribers"]
+        changed = [[i["id"], i["views"], i["reactions"], i["published_at"]]
+                   for i in r["items"]
+                   if prev.get("items", {}).get(str(i["id"])) != [i["views"], i["reactions"]]]
+        if changed:
+            entry["items"] = changed
+        if len(entry) > 1:
+            changes.append(entry)
+        last[r["handle"]] = {"subscribers": r["subscribers"],
+                             "items": {str(i["id"]): [i["views"], i["reactions"]] for i in r["items"]}}
+    bundle_obj["snapshots"]["snapshots"].append({"observed_at_utc": now, "changes": changes})
     bundle_obj["data"]["generated"] = now[:10]
     json.dump(encrypt(bundle_obj, password), open(OUT, "w"))
     print(now, [(r["handle"], r["subscribers"], len(r["items"])) for r in rows])
