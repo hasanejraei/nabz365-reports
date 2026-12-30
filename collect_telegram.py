@@ -90,6 +90,34 @@ def parse_views(s):
     return int(s) if s.isdigit() else None
 
 
+def full_text(block):
+    m = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>\s*(?:<div class="tgme_widget_message_(?:footer|reactions)|$)',
+                  block, re.S)
+    if not m:
+        m = re.search(r'tgme_widget_message_text[^>]*>(.*)', block, re.S)
+    if not m:
+        return ""
+    text = re.sub(r'<br\s*/?>', '\n', m.group(1))
+    text = re.sub(r'<[^>]+>', ' ', text)
+    return html_mod.unescape(text)
+
+
+def text_features(block):
+    text = full_text(block)
+    return {"w": len(text.split()), "ln": len(text),
+            "lk": len(re.findall(r'https?://|t\.me/', text)),
+            "ht": len(re.findall(r'#\S+', text)),
+            "mn": len(re.findall(r'@\w+', text))}
+
+
+def reaction_types(block):
+    out = {}
+    for emoji, count in re.findall(
+            r'class="tgme_reaction"[^>]*><i[^>]*><b>([^<]+)</b></i>(\d+)</span>', block):
+        out[emoji] = out.get(emoji, 0) + int(count)
+    return out
+
+
 def clean_text(block):
     m = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>\s*(?:<div class="tgme_widget_message_(?:footer|reactions)|$)',
                   block, re.S)
@@ -142,6 +170,8 @@ def parse_page(handle, page_html):
             continue
         views = re.search(r'tgme_widget_message_views">([^<]+)<', block)
         date = re.search(r'datetime="([^"]+)"', block)
+        if not date:
+            continue  # truncated block at the edge of a truncated page
         reactions = sum(int(x) for x in re.findall(
             r'class="tgme_reaction"[^>]*>.*?</i>(\d+)</span>', block, re.S))
         fmt, photos, videos = message_format(block)
@@ -150,7 +180,8 @@ def parse_page(handle, page_html):
                       "views": parse_views(views.group(1)) if views else None,
                       "reactions": reactions, "format": fmt,
                       "photos": photos, "videos": videos,
-                      "topic": clean_text(block)})
+                      "topic": clean_text(block), **text_features(block),
+                      "rx": reaction_types(block)})
         items[-1]["theme"] = theme_of(items[-1]["topic"])
     return items
 
@@ -159,7 +190,13 @@ def snapshot(handle, max_pages=6):
     page_html = fetch(f"https://t.me/s/{handle}")
     if "tgme_channel_info" not in page_html and "tgme_widget_message" not in page_html:
         return {"handle": handle, "public_preview": False, "subscribers": None,
-                "counters": {}, "items": []}
+                "counters": {}, "profile": {}, "items": []}
+    title_m = re.search(r'tgme_channel_info_header_title[^>]*><span[^>]*>([^<]+)</span>', page_html)
+    desc_m = re.search(r'tgme_channel_info_description[^>]*>(.*?)</div>', page_html, re.S)
+    photo_m = re.search(r'tgme_page_photo_image[^>]*src="([^"]+)"', page_html)
+    profile = {"title": html_mod.unescape(title_m.group(1)) if title_m else None,
+               "description": re.sub(r'<[^>]+>', ' ', desc_m.group(1)).strip()[:200] if desc_m else None,
+               "photo": photo_m.group(1) if photo_m else None}
     counters = {}
     for value, kind in re.findall(
             r'counter_value">([^<]+)</span>\s*<span class="counter_type">([^<]+)</span>',
@@ -189,7 +226,7 @@ def snapshot(handle, max_pages=6):
             break
     items.sort(key=lambda i: i["id"])
     return {"handle": handle, "public_preview": True, "subscribers": subs,
-            "counters": counters, "items": items}
+            "counters": counters, "profile": profile, "items": items}
 
 
 def med(values):
@@ -252,6 +289,8 @@ def refresh_display(bundle_obj, rows, now):
                              "d": published[:10], "t": published[11:16],
                              "f": i["format"], "th": i.get("theme", "سایر"),
                              "v": i["views"], "r": i["reactions"], "cm": None,
+                             "w": i.get("w"), "lk": i.get("lk"), "ht": i.get("ht"),
+                             "mn": i.get("mn"), "rx": i.get("rx") or {},
                              "u": f"https://t.me/{row['handle']}/{i['id']}",
                              "x": i["topic"][:100]})
     ig_posts = [p for p in data.get("posts", []) if p.get("s") == "ig"]
@@ -297,6 +336,21 @@ def main():
         {"observed_at_utc": now, "changes": changes})
     if any(r["items"] for r in rows):
         refresh_display(bundle_obj, rows, now)
+        history = bundle_obj["data"].setdefault("profile_history", [])
+        for r in rows:
+            prof = r.get("profile") or {}
+            if not prof:
+                continue
+            prev = [h for h in history if h["handle"] == r["handle"]]
+            if not prev or prev[-1].get("title") != prof.get("title") \
+                    or prev[-1].get("description") != prof.get("description") \
+                    or prev[-1].get("photo") != prof.get("photo"):
+                history.append({"handle": r["handle"], "at": now, **prof})
+        try:
+            from analytics import compute
+            bundle_obj["data"]["analytics"] = compute(bundle_obj)
+        except Exception as e:
+            print("analytics failed", e, file=sys.stderr)
     json.dump(encrypt(bundle_obj, password), open(OUT, "w"))
     print(now, [(r["handle"], r["subscribers"], len(r["items"]),
                  dict(Counter(i["format"] for i in r["items"]))) for r in rows])
