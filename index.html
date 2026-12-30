@@ -15,39 +15,41 @@
 
 :root{--card:rgba(255,255,255,.92);--ink:#1d2433;--muted:#6a7194;--line:rgba(90,70,160,.16);--good:#15803d;--bad:#b91c1c;--shadow:0 14px 34px rgba(60,40,140,.12)}
 *{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
-body{font-family:SahelNum,Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.85;min-height:100vh;background:radial-gradient(700px 420px at 95% -5%,#ffe3f1,transparent),radial-gradient(700px 460px at 0% 8%,#d9f7ff,transparent),radial-gradient(800px 500px at 55% 110%,#e6ddff,transparent),#fbf7ff}
+body{font-family:SahelNum,Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.7;min-height:100vh;background:radial-gradient(700px 420px at 95% -5%,#ffe3f1,transparent),radial-gradient(700px 460px at 0% 8%,#d9f7ff,transparent),radial-gradient(800px 500px at 55% 110%,#e6ddff,transparent),#fbf7ff}
 body.dark{--card:rgba(255,255,255,.06);--ink:#eef1ff;--muted:#aab3d6;--line:rgba(255,255,255,.14);--shadow:0 18px 44px rgba(0,0,0,.5);background:radial-gradient(700px 420px at 95% -5%,#4a0e3a,transparent),radial-gradient(700px 460px at 0% 8%,#063a4f,transparent),radial-gradient(800px 500px at 55% 110%,#3d1e8f,transparent),#0d0a1a}
-.wrap{max-width:none;margin:0;padding:0 14px 32px}
-header{padding:14px 0 2px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.wrap{max-width:none;margin:0;padding:0 10px 20px}
+header{padding:7px 0 6px;display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:8px}
+.brand{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.tools{display:flex;gap:5px;align-items:center;margin-right:auto}
+.iconbtn{width:31px;height:31px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.iconbtn:hover{color:var(--ink);border-color:#5e35f2}
+.iconbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn .q{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-weight:900;font-size:16px;line-height:1}
 h1,h2,h3,.big,.num{font-family:Sahel,SahelNum,Vazirmatn,Tahoma,sans-serif}
-h1{margin:0;font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.25;color:#5e35f2}
+h1{margin:0;font-size:clamp(20px,2.2vw,27px);font-weight:900;line-height:1.2;color:#5e35f2;white-space:nowrap}
 body.dark h1{color:#c4a8ff}
-.tools{display:flex;flex-wrap:wrap;gap:8px}
-.seg{display:flex;border-radius:999px;padding:4px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
-.seg button{font-family:inherit;font-size:14px;border:none;background:none;padding:6px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
-.seg button.on{color:#fff;font-weight:700;background:linear-gradient(120deg,#5e35f2,#d81b9a)}
-#lastobs{width:100%}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
-nav button{font-family:inherit;font-size:14.5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;cursor:pointer;color:var(--muted)}
+#lastobs{font-size:11.5px;color:var(--muted);white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+nav button{font-family:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;cursor:pointer;color:var(--muted)}
 nav button.on{color:#fff;font-weight:700;background:linear-gradient(120deg,#5e35f2,#d81b9a);border-color:transparent}
 .badge-n{display:inline-block;background:#e11d48;color:#fff;border-radius:99px;padding:0 7px;margin-right:6px;font-size:12px;font-weight:700}
-#filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.fseg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.fseg button{font-family:inherit;font-size:13.5px;border:none;background:none;padding:4px 13px;border-radius:999px;cursor:pointer;color:var(--muted)}
+#filterbar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0;padding:0}
+#filterbar select{font-size:13px;padding:3px 8px;border-radius:999px}
+.fseg{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--card)}
+.fseg button{font-family:inherit;font-size:12.5px;border:none;background:none;padding:2px 10px;border-radius:999px;cursor:pointer;color:var(--muted)}
 .fseg button.on{color:#fff;font-weight:700;background:linear-gradient(120deg,#5e35f2,#d81b9a)}
-.ftools{margin-right:auto;display:flex;gap:6px}
-.ftools button,.back{font-family:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.back{font-family:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
 .back{margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow)}
-.big{font-size:25px;font-weight:900;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 11px;box-shadow:var(--shadow)}
+.big{font-size:22px;font-weight:900;line-height:1.3}
 .lbl{color:var(--muted);font-size:13.5px}.lbl.light{color:rgba(255,255,255,.85)}
-h2{font-size:18px;font-weight:900;margin:18px 0 6px}h3{font-size:15px;font-weight:700;margin:12px 0 5px}
-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);table-layout:fixed}
-th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow-wrap:anywhere}
+h2{font-size:16.5px;font-weight:900;margin:12px 0 4px}h3{font-size:14px;font-weight:700;margin:9px 0 3px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);table-layout:fixed}
+th,td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow-wrap:anywhere}
 th{color:var(--muted);font-weight:400}th.sortable{cursor:pointer}th.sortable:hover{color:var(--ink)}
 tr:last-child td{border-bottom:none}
-.tbl-tools{display:flex;justify-content:flex-end;margin:8px 0 4px}
+.tbl-tools{display:flex;justify-content:flex-end;margin:5px 0 3px}
 .tbl-search{font-size:13px;padding:4px 12px;border-radius:999px}
 .dot{display:inline-block;width:13px;height:13px;border-radius:5px;margin-left:8px;vertical-align:-1px}
 .logo{display:inline-block;border-radius:50%;background-size:cover;background-position:center;vertical-align:middle;margin-left:6px;background-color:#fff}
@@ -61,34 +63,47 @@ a{color:#7c3aed;text-decoration:none}body.dark a{color:#c4a8ff}a:hover{text-deco
 .delta{font-size:12.5px;font-weight:700;vertical-align:middle}
 .delta.up{color:var(--good)}.delta.down{color:var(--bad)}.delta.flat{color:var(--muted)}
 .mcard .delta.up{color:#b7f7c9}.mcard .delta.down{color:#ffc4c4}
-.hero{margin:8px 0 4px}
-.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.mcard{border-radius:20px;color:#fff;padding:12px 16px 10px;box-shadow:0 18px 36px rgba(40,30,110,.25);position:relative;overflow:hidden;cursor:pointer}
+.hero{margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.mcard{border-radius:16px;color:#fff;padding:9px 12px 7px;box-shadow:0 18px 36px rgba(40,30,110,.25);position:relative;overflow:hidden;cursor:pointer}
 .mcard.darktext{color:#3a2410}.mcard.darktext .lbl{color:#6b4a2a}
-.mname{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-weight:700;font-size:18px}
-.mbig{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:1.18}
+.mname{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-weight:700;font-size:16px}
+.mbig{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-weight:900;font-size:clamp(24px,2.2vw,33px);line-height:1.15}
 .msub{opacity:.92;font-size:12.5px}
-.mrow{display:flex;justify-content:space-between;margin-top:4px;font-size:14px}.mrow b{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-size:19px}
+.mrow{display:flex;justify-content:space-between;margin-top:2px;font-size:13px}.mrow b{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-size:17px}
 .mspark{margin-top:6px;line-height:0}
-.panel{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 18px}
-.analysis-box p{margin:4px 0;font-size:15px}
-.share{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:26px}
-.lg{display:flex;align-items:center;gap:8px;font-size:15px;padding:2px 0;min-width:190px}
-.lg i{width:14px;height:14px;border-radius:6px;flex:none}.lg b{margin-right:auto;font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-size:17px}
+.panel{margin-top:7px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:9px 13px}
+.analysis-box p{margin:3px 0;font-size:14px}
+.share{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+.board-chart{display:grid;grid-template-columns:2.1fr 1fr;gap:6px;align-items:stretch;margin-top:6px}
+.board-chart>div{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin:0 0 6px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid #5e35f2;border-radius:14px;padding:6px 11px 5px;box-shadow:var(--shadow)}
+.kpi .big{font-size:24px}
+.mini-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px 12px}
+.mini-panel h2{margin-top:0}
+#defsOverlay{position:fixed;inset:0;z-index:20;background:rgba(15,10,35,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+#defsOverlay.open{display:flex}
+.defs-panel{background:#fff;color:#1d2433;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:14px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+body.dark .defs-panel{background:#17122b;color:#eef1ff}
+.defs-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.defs-head h2{margin:0}
+.lg{display:flex;align-items:center;gap:7px;font-size:13.5px;padding:1px 0;min-width:165px}
+.lg i{width:13px;height:13px;border-radius:5px;flex:none}.lg b{margin-right:auto;font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-size:15px}
 .donut{position:relative;flex:none;margin:0 auto}
 .donut .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.donut .ctr .num{font-size:30px;font-weight:900;line-height:1.2}
+.donut .ctr .num{font-size:25px;font-weight:900;line-height:1.2}
 .tot{text-align:center}.tot .num{font-size:36px;font-weight:900;color:#5e35f2;line-height:1.2}body.dark .tot .num{color:#c4a8ff}
 .chart .axis{font-size:12px;fill:var(--muted);font-family:SahelNum,Vazirmatn,sans-serif}
 .chart .axis.bold{font-weight:700;fill:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:13.5px}
 .legend span{display:flex;align-items:center;gap:5px}.legend i{width:16px;height:10px;border-radius:3px;display:inline-block}
-.media-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#fff;border-radius:20px;padding:16px 20px;margin:8px 0;box-shadow:var(--shadow)}
+.media-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#fff;border-radius:16px;padding:11px 15px;margin:6px 0;box-shadow:var(--shadow)}
 .media-head h2{margin:0;font-size:24px}
 .mh-nums{margin-right:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
 .mh-nums b{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-size:22px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
-.ccard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);font-size:13.5px;line-height:1.75}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:7px;margin:8px 0}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:9px 12px;box-shadow:var(--shadow);font-size:13px;line-height:1.65}
 .ccard .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .ccard .nm{font-family:Sahel,SahelNum,Vazirmatn,sans-serif;font-weight:700;font-size:17px}
 .ccard .nums{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}
@@ -100,17 +115,18 @@ a{color:#7c3aed;text-decoration:none}body.dark a{color:#c4a8ff}a:hover{text-deco
 .fbar i{display:block;height:100%}
 .heat{display:grid;grid-template-columns:64px repeat(4,1fr);gap:3px;font-size:12px;margin:6px 0 14px}
 .heat div{border-radius:6px;padding:3px 6px;text-align:center;background:rgba(120,110,160,.12)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;align-items:start}
 .cols>div,.cols3>div{min-width:0}
 .analysis-box{border-right:5px solid #5e35f2}
-.alert{border:1px solid #e11d48;background:rgba(225,29,72,.08);border-radius:16px;padding:10px 16px;margin:8px 0}
+.alert{border:1px solid #e11d48;background:rgba(225,29,72,.08);border-radius:13px;padding:7px 12px;margin:5px 0}
 @media(max-width:1200px){.mgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1100px){.cols3{grid-template-columns:1fr}}
+@media(max-width:1100px){.board-chart{grid-template-columns:1fr}}
 @media(max-width:860px){.cols{grid-template-columns:1fr}.share{grid-template-columns:1fr}}
 @media(max-width:700px){.mgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.mgrid{grid-template-columns:1fr}th,td{padding:6px;font-size:12.5px}.panel{padding:14px}}
-@media print{nav,#filterbar,.tools,.tbl-tools,.back{display:none!important}body{background:#fff;color:#000}.card,.panel,table,.mcard{box-shadow:none;break-inside:avoid}}
+@media print{header,nav,#filterbar,.tools,.tbl-tools,.back,#defsOverlay{display:none!important}body{background:#fff;color:#000}.card,.panel,table,.mcard{box-shadow:none;break-inside:avoid}}
 
 .logo-banker{background-image:url(data:image/jpeg;base64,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)}
 .logo-eco{background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFiODAxMDAwMGU5MDIwMDAwZjMwMzAwMDBmZTA0MDAwMDJjMDUwMDAwNDAwNzAwMDA2NTA5MDAwMGJlMDkwMDAwNjcwYTAwMDA5MTBhMDAwMDc5MGMwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAIMAAQEBAAMBAQAAAAAAAAAAAAABBwMFBgQCEAABAwEEBQYJCwUAAAAAAAABAgMRAAQSITETIkFRYQUUMnFygRAgIzNSkaGxwTA0QEJQYGJwgpLSorLR4fARAQABAwMDAwMDBQAAAAAAAAERACExQVFhEHGBkaGxIMHwMEDRUGBw4fH/2gAMAwEAAgADAAAAAdhIUhSFihBUFgLBUFx7YceNhBAAFEAKSwAAXHthx42EEsFcP5l57FgFSiWFgKDHthx42GXhOXr/AI/x+fp/V6rspz/f2HkvuvD37ofpvH2p8F4ew6bqfwexeQ/J7F5vuz6se2HHjYek7rzhn3us19oez67NPtnJqHXZr7Q873fXe14+66P7/G8T8ajMy+i8Xf8AscV7Z+9M58Y1m/N9+PbDj376/YfO+iGGep0oYl3uoQxLQ/VjN/Zds/P15d3HuU5vD9PqAyP1Psy5BovdR+Lj2w49+/g2GAAAAAqChAWBce2HHjYQSwKhSFlhZYWAWFAx7YceNhAlBBUoIUhQSygDHthx42Fjw2Fjw2Fjw2Fjw2Fjw2Fjw2Fjw2Fjw2Fjw2HHg//aAAgBAQABBQL7xrWEBtwLH0B20IbNsxqy4FNoQpfjWi2IYPjLmLr9c1vCzuaZYVceaYKmubF2jYkimH73gffSynnLzdBvnC0Wsizc8cFXLVTV6PBbnC2zZ37faE2AWmr7aTarMXaDiKtmmpVptQWlm0KplNouN2dCC5dhptLaU2UIdrSJnw8p/N+T3rUlt21vostm5ID7FpcfstkPIyRZuR7QXmXvnts8y18zbsQXZ7LYw+1YrQUMNJZUmzvOKszTbC0MJKUeDlITZ7Dyiuyo0yuUWmOUnbO0/ZH7RZTyk4WeSrKbOy8k88tfmmknmjAPM+TQQxYGC40y7zemy7oXnkupsTam2vyZ/9oACAEDAAE/Afo10xMYZTsndO/5AUltA6awRuTM+0Rhn7KUgpSWtoTej8V+P7PZTjSAenATIVtUSPRGGBzxOG+i0IlBvAZgiFDjEnV4z1/INulBvA4jv4U25cUFQFRsUJB6xVodu83CWmkaZCCVBGIKjjHDhtFOWBJU4pblzy2i1UYSROAnAU5yYAF3HL621pQoXbo1zAgz66d5Ju5LOqpKFFSChOsYlJ2pBq22MMZKUTJBCkFEx9ZJxBT3z4zlrv6A3Y0KUpz6V3GnOUL86kS9ps+ER/ujyifLEJgurQuZ6JQZHXT1vDmOhAUSFKlSlJVGy7kAdtWm26VAbSi4kKvdIrxygTknh9lf/9oACAECAAE/AfsDjU1PyEUaAzxOFXvdQXV+kqnxgnPjQT7oq5lwoJ40Ex9lf//aAAgBAQAGPwL7xlRwAoKTiD9BAUYmm0em4n1DWPup1PouH1K1qKAdYeOkKnW3CYG88MfHN2J2TlXTb/af805fN5Tgu5QANkd9Nb2kG92+j8DTm4tpV+2QabUMHJ0mP4swesVLxn8CZCe/aalvyauGXeMjRSoXXE5j4jh4Lyj1bydwG+gtxKUtEwR9ZE5EnLPPdVpOy7oR6pV/UfZTas3FXUAfj6PwrRXJfmNty76c7uG+vOM/sV/Ktcgq4CB4XFJwUlOFXkKBEx9QfClc4jZdy78qiUhR4gE0Lpu4FKuyrOrt5M7pE0nQ9+XxrR3tf9O2lFy7eSnyasMFd1edQMTJVr4bMZArSLc0jmxaiMOyMhULi6d+RoJQAE7IqS4LgUpaEbQtefxjr8EXhO6R4j3ZqGWwpF448fWKWtwXHZujvjHM8a0knSKkp3d/XQQs65VdBBnUic/ZWlk6S5f4b4rWMlBuzv3UnrT7qc7Jpzt/xoukmQDG7ClKUo6shPCBNOn0Yu/qolxw6Qz/AMcKcSJlEdd050BfuO7z0aSFKvEbd/hd7NXNCpWsTOIz7qdb0ejIgpnaZ6hurQaJWkEhJ3TwivKYvBV4DAYZR11zfRK0l25OOWWUZxUK6SjePDh6qThhKfdTnZNOYGb38aV2V0vrV7qeRlMRNFDjF47MP9UVIbS2uco6Q6qu6Hy28CPZSEqz/Jr/2gAIAQEBAT8h/uNCYUrxScQpH9jKoY2WCYljBKEtWdgNI77B2T5LW4ESGLRIOFJJ26Z+lIZdgkHbCCefrDkCNwmXIR0Xjgd1ECGAldzzV2ZPim15uUE/7p+wimjBQcFawLwkeCpVi0YPdZe9uKvKlhnLh7HvSPwwU39V7YelnIwC6sZStqYnzAqduW4ADLNE5eJ+y9gKDEiKazlPApeCs4LNAXlrQTMpw6BQSXtK2S0Crjnq/wBIKgYbaNqvD1cXDh5UVmWx36JxmpuXZSUcmVp5CrsN4rObWo6GJY0zSJmgyQGW/RaPlQtiUQRCyS8RUg5BkM3OiN5KAZRYUyyEJkzmclF5RYIbgrXa/NNtIsIyB0vRwlhhe8896u/ysAEK7cLhGej7wh6TP0e+/JTaUhQOJJ6WlArxUiBg3F9VT/FzEwULhWy7NpqFKuSvUJ+FRBH2dOCJxrOaPyKpZACnmGPHSv8AL7UPTfNJIPTaA20c3qRNi5sNxNpcWo/PxGz5vQ/iQssbNyZeaUVJBMMA1tD4pOKa8uri2ORmjiEx0ae3VAgquxdyUx9tKWie1XajYmJSF+B5pFCsk5FvJKLaLNDp3iiW6MEi/e1ZcmBKzlaG2tDrTB5QHgCeakctTDHlRki79qoXwMM50VCIZwQzl0zRgiOBE005hd8EuCnuVCHFZIm+kqk2Ss1pAJD8obTmOalJlo5qb2E32SsRMZNpVDwf4a//2gAMAwEBAgEDAQAAEBBBGDDHLDAAPPMPOLPPAALB7PCFHIAFfquUPCNMAHDLpqRwpHgEIBIMUcAFgHPPPPJIPHAALJBFFHNAAAEDCBBAKAAAAAAAAAAAAP/aAAgBAwEBPxD9tqK/C4J2LLxmP0BKExOrg5eKdmyjKyhMwgSt4hmadWU+zl5i91LomBJM4kIONAXDhTE3QxdwFlaChsCT9APyhNRoc2rWHtdiOTM96OXBMkAyF5ZUyJUWdivgB3JziiCUPuM2JvGG9RvOaha7x61B3RXOQL/Bb6mWArk3YtPmnBhC7pscfgpsQUXMXW1dqzlEoGQbsa9XSQiss+xb+lf/2gAIAQIBAT8Q/bT+iroevQLatjb4/wC/oMqE9aLgyT07D0Z/H+qAgW//2gAIAQEBAT8Q/uMoaT9B2u8BdbVgakk1hkYRERG4n7HSTtgCWHTgJa7Jn36O0QvsOpyjZrAnFOBIzLoOQycM/TfVFuBTBnVuwz9YEruAuQSdk6d0qfrG0MLppvRvxQKGHlViHQTEtysq8YsH5ibEHso3PMu7Lk+6hTa7nR/yt0F+IQrTSXTA7sF+lerTpQKHx64o0w1uEP397lypj0dKYAtTT+TLmSseiE3S364c4KBugV5KWGE3E80EA7F/nUL1HUYsh3lTazCMWhp7V6stuWBgfwleiVWtG66Kk90/ZgajQnoIEf5bFHfH4GlAMXlQFxsLdeakniiEC9yGSi8nO7pSvc3ZM1/sSoeAKI9BdXxqv4MfSMmVyGexqjE1BuGOLG4rfD5CZvE/6R+IpEOHfW0iCvueo12WJiEiNbs63fQkJJeG0kvrkyZ9fSQwWmRgUz+NzT+wx16quyw+xlSqmYvoYKX4gCbDnQRcG3o1N1nG83z1IMiApsBerwJwCP8AJ6bXF51gmosiQ53kJTgPKCnauFdBurZNJCAR9RmRkN/IFNkv+hlFOMUjAleyg3sP2wTRknVjMgvYO2130QwcNIpoaSWPBxKSvPwkIaAbiWGZFxh9xVkCUGY+cQOMfRPL6/VP+EP/2Q==)}
@@ -121,11 +137,21 @@ a{color:#7c3aed;text-decoration:none}body.dark a{color:#c4a8ff}a:hover{text-deco
 </style>
 </head>
 <body>
-<div class="wrap"><header id="hd" class="hidden"><h1>گزارش نبض</h1><div class="tools">
-<div class="seg" id="modeSeg"><button data-m="light" onclick="setMode('light')">روشن</button><button data-m="dark" onclick="setMode('dark')">تیره</button></div>
-</div><div class="lbl" id="lastobs"></div></header>
-<nav id="tabs" class="hidden"></nav>
-<div id="filterbar" class="hidden"></div>
+<div class="wrap"><header id="hd" class="hidden">
+<div class="brand"><h1>گزارش نبض</h1><span id="lastobs"></span></div>
+<nav id="tabs"></nav>
+<div id="filterbar"></div>
+<div class="tools">
+<button class="iconbtn" onclick="refreshData()" title="تازه‌سازی" aria-label="تازه‌سازی"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4"/></svg></button>
+<button class="iconbtn" onclick="exportExcel()" title="خروجی اکسل" aria-label="خروجی اکسل"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 9v12"/></svg></button>
+<button class="iconbtn" onclick="window.print()" title="خروجی پی‌دی‌اف" aria-label="خروجی پی‌دی‌اف"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg></button>
+<button class="iconbtn" onclick="openDefs()" title="تعریف‌ها" aria-label="تعریف‌ها"><span class="q">؟</span></button>
+<button class="iconbtn" id="modeBtn" onclick="toggleMode()" title="روشن/تیره" aria-label="روشن/تیره"></button>
+</div></header>
+<div id="defsOverlay" onclick="if(event.target===this)closeDefs()"><div class="defs-panel" role="dialog" aria-label="تعریف‌ها">
+<div class="defs-head"><h2>تعریف‌ها و پوشش داده</h2>
+<button class="iconbtn" onclick="closeDefs()" title="بستن" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="defsBody"></div></div></div>
 <main id="app">
 <div id="gate" style="background:#fff;color:#1d2433;position:fixed;inset:0;z-index:9;min-height:100vh;display:flex;align-items:center;justify-content:center"><div style="text-align:center"><input id="pw" type="password" placeholder="رمز" style="width:220px;text-align:center" onkeydown="if(event.key==='Enter')unlock()"><div><button onclick="unlock()" style="font-family:inherit;margin-top:10px;background:none;border:1px solid #ccc;border-radius:10px;padding:6px 24px;cursor:pointer">ورود</button></div><p id="pwerr" style="color:#b91c1c;font-size:14px"></p></div></div>
 </main>
@@ -147,9 +173,12 @@ const logo=(n,sz)=>LOGO_SLUG[n]?`<span class="logo logo-${LOGO_SLUG[n]}" style="
 let D=null,tab='home',view=null,mode=localStorage.getItem('nabz-mode')||'light';
 let F={range:'7',media:'',platform:''};
 const BRANDS=()=>D.channels.map(c=>c.name);
+const ICON_SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>';
+const ICON_MOON='<svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>';
 function applyLook(){document.body.className=mode==='dark'?'dark':'';
- document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));}
+ const b=document.getElementById('modeBtn');if(b)b.innerHTML=mode==='dark'?ICON_SUN:ICON_MOON;}
 function setMode(m){mode=m;localStorage.setItem('nabz-mode',m);applyLook()}
+function toggleMode(){setMode(mode==='dark'?'light':'dark')}
 applyLook();
 const app=()=>document.getElementById('app');
 const lastDate=()=>{const p=D.posts||[];return p.map(x=>x.d).sort().pop()||D.daily_dates[D.daily_dates.length-1]};
@@ -187,7 +216,7 @@ function spark(vals,color1,color2,w,h){w=w||110;h=h||30;
  const id='sg'+Math.random().toString(36).slice(2,8);
  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${color1}"/><stop offset="1" stop-color="${color2}"/></linearGradient></defs><polyline points="${pts}" fill="none" stroke="url(#${id})" stroke-width="2.5" stroke-linejoin="round"/></svg>`;}
 function dailyCounts(brand,platform){return D.daily_dates.map(d=>(D.posts||[]).filter(p=>p.c===brand&&p.d===d&&(!platform||p.s===platform)).length)}
-const TABS=[['home','گزارش کامل'],['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['instagram','اینستاگرام'],['items','محتوا'],['analysis','تحلیل‌ها'],['alerts','هشدارها'],['site','سایت'],['methods','تعریف‌ها']];
+const TABS=[['home','گزارش کامل'],['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['instagram','اینستاگرام'],['items','محتوا'],['analysis','تحلیل‌ها'],['alerts','هشدارها'],['site','سایت']];
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const REMEMBER_KEY='nabz-report-remember';
 let PW=null,refreshTimer=null;
@@ -204,7 +233,6 @@ async function unlock(pwArg){
   D=obj.data;window.SNAP=obj.snapshots;window.IGSNAP=obj.instagram_snapshots||[];PW=pw;
   try{localStorage.setItem(REMEMBER_KEY,JSON.stringify({pw:pw,exp:Date.now()+30*24*60*60*1000}))}catch(e){}
   document.getElementById('hd').classList.remove('hidden');
-  document.getElementById('filterbar').classList.remove('hidden');document.getElementById('tabs').classList.remove('hidden');
   const gate=document.getElementById('gate');if(gate)gate.style.display='none';
   updateLastObs();render();
   if(refreshTimer)clearInterval(refreshTimer);
@@ -228,8 +256,7 @@ function filterBar(){
  const seg=(k,opts)=>`<span class="fseg">${opts.map(([v,t])=>`<button class="${F[k]===v?'on':''}" onclick="setFilter('${k}','${v}')">${t}</button>`).join('')}</span>`;
  return seg('range',[['today','امروز'],['7','۷ روز'],['30','۳۰ روز'],['all','همه']])
   +`<select onchange="setFilter('media',this.value)"><option value="">همهٔ رسانه‌ها</option>${brands.map(b=>`<option value="${esc(b)}" ${F.media===b?'selected':''}>${nameFa(b)}</option>`).join('')}</select>`
-  +seg('platform',[['','همه'],['tg','تلگرام'],['ig','اینستاگرام']])
-  +`<span class="ftools"><button onclick="refreshData()">تازه‌سازی</button><button onclick="exportExcel()">اکسل</button><button onclick="window.print()">پی‌دی‌اف</button></span>`;
+  +seg('platform',[['','همه'],['tg','تلگرام'],['ig','اینستاگرام']]);
 }
 function render(){
  const alerts=(typeof computedAlerts==='function'?computedAlerts():[]).length;
@@ -238,7 +265,7 @@ function render(){
  const fb=document.getElementById('filterbar');if(fb)fb.innerHTML=filterBar();
  if(view&&view.type==='media')mediaDetail(view.brand);
  else if(view&&view.type==='post')postDetail(view.url);
- else ({home,today,daily,weekly,monthly,channels,instagram,items,analysis,alerts:alertsTab,site:siteTab,methods}[tab])();
+ else ({home,today,daily,weekly,monthly,channels,instagram,items,analysis,alerts:alertsTab,site:siteTab}[tab]||home)();
  enhanceTables();
 }
 function openMedia(brand){view={type:'media',brand};render();window.scrollTo(0,0)}
@@ -350,40 +377,42 @@ function siteTab(){
  <p>در بررسی ۸ دی ۱۴۰۵ از کروم حسن، سایت وردپرسی و راست‌به‌چپ بود، ۱۹ بخش موضوعی داشت و تنها پیوند اجتماعی صفحهٔ اصلی‌اش کانال تلگرام «نبض ۳۶۵» بود؛ پیوندی به شش کانال تلگرام و صفحه‌های اینستاگرام شبکه دیده نشد. این یعنی خوانندهٔ سایت راه آماده‌ای به بقیهٔ شبکه ندارد و برعکس. در آخرین بررسی‌ها نام دامنه از هیچ مسیری باز نمی‌شد، پس بود و نبود گوگل آنالیتیکس هنوز معلوم نیست و شمار خبرهای بازه‌ها خوانده نشده است.</p></div>
  <p>برنامهٔ اتصال: تولید خبر از راه عمومی وردپرس خوانده می‌شود؛ بازدید و رفتار خواننده از گوگل آنالیتیکس با دسترسی «فقط مشاهده» و کلمه‌های جست‌وجو از سرچ کنسول با همان دسترسی. به محض وصل شدن، سایت مثل بقیهٔ رسانه‌ها در گزارش کامل، فیلترها و تحلیل‌ها می‌نشیند و این تب از جای‌نگه‌دار به صفحهٔ واقعی تبدیل می‌شود.</p>`;
 }
-function hero(){
+function mediaRows(){
  const pages=(D.instagram||{}).pages||[];
  const posts=fposts();const [a,b]=rangeBounds();
  const dates=datesBetween(a==='0000-01-01'?coverageStart():a,b,30);
- const brands=BRANDS().filter(x=>!F.media||x===F.media);
- const rows=brands.map(brand=>{
+ return BRANDS().filter(x=>!F.media||x===F.media).map(brand=>{
   const p=pages.find(x=>x.brand===brand)||{},ch=D.channels.find(c=>c.name===brand)||{};
-  const mine=posts.filter(x=>x.c===brand);
-  return{brand,name:nameFa(brand),followers:p.followers,subs:ch.subs,handle:ch.handle,n:mine.length,
+  const mine=posts.filter(x=>x.c===brand),ms=stats(mine);
+  return{brand,name:nameFa(brand),followers:p.followers,subs:ch.subs,handle:ch.handle,n:mine.length,ms,
    sparkVals:dates.map(d=>mine.filter(x=>x.d===d).length),
    fDelta:p.followers_since_first?delta(p.followers,p.followers-p.followers_since_first):''}});
- if(!rows.length)return '';
+}
+function mediaTiles(rows){
  const showIg=F.platform!=='tg',showTg=F.platform!=='ig';
- const shareBase=showIg&&!showTg?rows.map(r=>({brand:r.brand,v:r.followers||0})):rows.map(r=>({brand:r.brand,v:(showTg?r.subs||0:0)+(showIg?r.followers||0:0)}));
+ return `<div class="mgrid">${rows.map(r=>{const c=col(r.brand);
+  return `<div class="mcard ${r.brand==='Movie Times'?'darktext':''}" style="background:linear-gradient(140deg,${c[0]},${c[1]})" onclick="openMedia('${esc(r.brand)}')" title="صفحهٔ اختصاصی ${r.name}">
+  <div class="mname">${logo(r.brand,26)} ${r.name}</div>
+  <div class="mbig">${fa(r.n)}</div><div class="msub">پست در ${rangeLbl()} · ${platLbl()}</div>
+  ${showIg?`<div class="mrow"><span>اینستاگرام</span><b>${fa(r.followers)} ${r.fDelta}</b></div>`:''}
+  ${showTg?`<div class="mrow"><span>تلگرام</span><b>${fa(r.subs)} ${subsDelta(r.handle,r.subs)}</b></div>`:''}
+  <div class="mrow"><span>میانهٔ درگیری</span><b>${fa(r.ms.medEng)}</b></div>
+  <div class="mspark">${spark(r.sparkVals,'rgba(255,255,255,.95)','rgba(255,255,255,.45)',150,24)}</div>
+  </div>`}).join('')}</div>`;
+}
+function shareDonut(rows){
+ const showIg=F.platform!=='tg',showTg=F.platform!=='ig';
+ const shareBase=rows.map(r=>({brand:r.brand,v:(showTg?r.subs||0:0)+(showIg?r.followers||0:0)}));
  const totShare=shareBase.reduce((x,r)=>x+r.v,0)||1;
- const totIg=rows.reduce((x,r)=>x+(r.followers||0),0),totTg=rows.reduce((x,r)=>x+(r.subs||0),0);
  let ang=-Math.PI/2;const R=128,C=160;
  const paths=shareBase.map(r=>{const f=r.v/totShare,a2=ang+f*2*Math.PI;
   const x1=C+R*Math.cos(ang),y1=C+R*Math.sin(ang),x2=C+R*Math.cos(a2),y2=C+R*Math.sin(a2);
   const d=`M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${f>.5?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;ang=a2;
   return `<path d="${d}" fill="none" stroke="${col(r.brand)[0]}" stroke-width="52" stroke-linecap="round"/>`}).join('');
- return `<div class="hero"><div class="mgrid">${rows.map(r=>{const c=col(r.brand);
-  return `<div class="mcard ${r.brand==='Movie Times'?'darktext':''}" style="background:linear-gradient(140deg,${c[0]},${c[1]})" onclick="openMedia('${esc(r.brand)}')" title="صفحهٔ اختصاصی ${r.name}">
-  <div class="mname">${logo(r.brand,30)} ${r.name}</div>
-  <div class="mbig">${fa(r.n)}</div><div class="msub">پست در ${rangeLbl()} · ${platLbl()}</div>
-  ${showIg?`<div class="mrow"><span>اینستاگرام</span><b>${fa(r.followers)} ${r.fDelta}</b></div>`:''}
-  ${showTg?`<div class="mrow"><span>تلگرام</span><b>${fa(r.subs)} ${subsDelta(r.handle,r.subs)}</b></div>`:''}
-  <div class="mspark">${spark(r.sparkVals,'rgba(255,255,255,.95)','rgba(255,255,255,.45)',150,28)}</div>
-  <div class="msub">پست روزانه در بازه</div></div>`}).join('')}</div>
- <div class="panel share"><div><h2 style="margin-top:0">سهم هر رسانه از مخاطب ${showIg&&showTg?'تلگرام و اینستاگرام':platLbl()}</h2>
- ${shareBase.map(r=>`<div class="lg">${logo(r.brand,22)}<i style="background:${grad(r.brand)}"></i><a href="#" onclick="openMedia('${esc(r.brand)}');return false">${nameFa(r.brand)}</a><b>${fa(Math.round(r.v/totShare*100))}٪</b></div>`).join('')}
+ return `<div class="mini-panel share"><div><h2>سهم هر رسانه از مخاطب ${showIg&&showTg?'تلگرام و اینستاگرام':platLbl()}</h2>
+ ${shareBase.map(r=>`<div class="lg">${logo(r.brand,20)}<i style="background:${grad(r.brand)}"></i><a href="#" onclick="openMedia('${esc(r.brand)}');return false">${nameFa(r.brand)}</a><b>${fa(Math.round(r.v/totShare*100))}٪</b></div>`).join('')}
  <p class="lbl">جمع ناخالص است و هم‌پوشانی مخاطب دو پلتفرم اندازه‌گیری نشده.</p></div>
- <div class="donut"><svg width="170" height="170" viewBox="0 0 320 320">${paths}</svg><div class="ctr"><div class="num">${fa(totShare)}</div><div class="lbl">مخاطب ناخالص</div></div></div>
- <div class="tot">${showTg?`<div class="num">${fa(totTg)}</div><div class="lbl">مشترک تلگرام</div>`:''}${showIg?`<div class="num">${fa(totIg)}</div><div class="lbl">فالوئر اینستاگرام</div>`:''}</div></div></div>`;
+ <div class="donut"><svg width="140" height="140" viewBox="0 0 320 320">${paths}</svg><div class="ctr"><div class="num">${fa(totShare)}</div><div class="lbl">مخاطب ناخالص</div></div></div></div>`;
 }
 function morningAnalysis(){
  if(D.morning_analysis&&D.morning_analysis.text&&!F.media&&!F.platform)
@@ -420,65 +449,40 @@ function bigChart(){
    bars+=`<rect x="${(pad+di*bw+bw*0.18).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="url(#bg${bi})"><title>${nameFa(br)}، ${faDate(d)}: ${fa(v)} پست</title></rect>`});
   bars+=`<text x="${(pad+di*bw+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" class="axis">${faDay(d)}</text>
   <text x="${(pad+di*bw+bw/2).toFixed(1)}" y="${(H-34-(totals[di]/mx)*(H-60)).toFixed(1)}" text-anchor="middle" class="axis bold">${fa(totals[di])}</text>`});
- return `<h2>تولید روزانهٔ هر رسانه، ${rangeLbl()} · ${platLbl()}</h2>
- <div class="panel chart"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><defs>${defs}</defs>${bars}</svg>
+ return `<div class="mini-panel chart"><h2>تولید روزانهٔ هر رسانه، ${rangeLbl()} · ${platLbl()}</h2><svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><defs>${defs}</defs>${bars}</svg>
  <div class="legend">${brands.map(br=>`<span>${logo(br,18)}<i style="background:${grad(br)}"></i>${nameFa(br)}</span>`).join('')}</div></div>`;
 }
 function home(){
+ // Executive board: KPI strip, media tiles, chart+donut, mini panels.
+ // Deliberately NOT the today-vs-yesterday operational view (that is «امروز»).
  const posts=fposts(),prev=prevOk(),s=stats(posts);
  const pages=(D.instagram||{}).pages||[],A=D.analytics||{};
  const brands=BRANDS().filter(x=>!F.media||x===F.media);
  const subs=D.channels.filter(c=>brands.includes(c.name)).reduce((x,c)=>x+(c.subs||0),0);
  const foll=pages.filter(p=>brands.includes(p.brand)).reduce((x,p)=>x+(p.followers||0),0);
- let h=hero()+morningAnalysis();
+ const rows=mediaRows();
  const kpi=[];
- if(F.platform!=='ig')kpi.push([fa(subs),'مشترک تلگرام']);
- if(F.platform!=='tg')kpi.push([fa(foll),'فالوئر اینستاگرام']);
+ if(F.platform!=='ig')kpi.push([fa(subs),'مشترک تلگرام، عدد امروز']);
+ if(F.platform!=='tg')kpi.push([fa(foll),'فالوئر اینستاگرام، عدد امروز']);
  kpi.push([fa(s.n)+' '+(prev?delta(s.n,prev.length,true):''),`پست در ${rangeLbl()}`]);
  if(!F.platform)kpi.push([fa(s.tg),'پست تلگرام در بازه'],[fa(s.ig),'پست اینستاگرام در بازه']);
  if(F.platform!=='ig')kpi.push([fa(s.medVtg),'میانهٔ بازدید تلگرام، بدون جهش‌ها'],[fa(s.medRtg),'میانهٔ واکنش تلگرام']);
  if(F.platform!=='tg')kpi.push([fa(s.medRig),'میانهٔ پسند اینستاگرام'],[fa(s.medVig),'میانهٔ بازدید ویدئوی اینستاگرام']);
  kpi.push([fa(s.viral),'پست بالای ۱٬۰۰۰ بازدید در بازه'],[fa((D.posts||[]).length),'همهٔ پست‌های خوانده‌شده']);
- h+=cards(kpi);
+ let h=`<div class="kpis">${kpi.map(([v,l])=>`<div class="kpi"><div class="big">${v}</div><div class="lbl">${l}</div></div>`).join('')}</div>`;
  if(F.range==='30'&&!prev)h+=`<p class="lbl">تغییر نسبت به دورهٔ قبل نشان داده نمی‌شود، چون دادهٔ خوانده‌شده به سی روز پیش از این بازه نمی‌رسد؛ عدد ساختگی نمی‌سازیم.</p>`;
- h+=`<h2>رسانه‌ها در یک نگاه، ${scopeLbl()}</h2>`+tbl(
- ['رسانه','مشترک تلگرام','فالوئر اینستاگرام','پست در بازه','میانهٔ بازدید تلگرام','میانهٔ پسند اینستا','میانهٔ درگیری','روند تولید','قالب‌های اصلی','مضمون‌های اصلی'],
- brands.map(br=>{const c=D.channels.find(x=>x.name===br)||{},p=pages.find(x=>x.brand===br)||{};
-  const mine=posts.filter(x=>x.c===br),ms=stats(mine);
-  const prevMine=prev?prev.filter(x=>x.c===br).length:null;
-  const [a,b]=rangeBounds();const dates=datesBetween(a==='0000-01-01'?coverageStart():a,b,30);
-  const topOf=k=>groupRows(mine,x=>x[k]||'سایر').slice(0,3).map(r=>`${r.k} ${fa(r.n)}`).join('، ')||'—';
-  return `<tr><td>${mediaCell(br)}</td><td>${F.platform==='ig'?'—':fa(c.subs)+' '+subsDelta(c.handle,c.subs)}</td>
-  <td>${F.platform==='tg'?'—':fa(p.followers)+' '+(p.followers_since_first?delta(p.followers,p.followers-p.followers_since_first):'')}</td>
-  <td>${fa(mine.length)} ${prevMine!=null?delta(mine.length,prevMine,true):''}</td>
-  <td>${fa(ms.medVtg)}</td><td>${fa(ms.medRig)}</td><td>${fa(ms.medEng)}</td>
-  <td>${spark(dates.map(d=>mine.filter(x=>x.d===d).length),col(br)[0],col(br)[1],90,24)}</td>
-  <td class="lbl">${topOf('f')}</td><td class="lbl">${topOf('th')}</td></tr>`}));
- h+=bigChart();
- const shareRows=groupRows(posts,p=>p.c);
- const totV=shareRows.reduce((x,r)=>x+r.sumV,0)||1,totR=shareRows.reduce((x,r)=>x+r.sumR,0)||1;
- const shareTbl=`<h2>سهم هر رسانه از شبکه، ${rangeLbl()}</h2>`+tbl(['رسانه','پست','سهم تولید ٪','سهم بازدید ٪','سهم درگیری ٪'],
-  shareRows.map(r=>`<tr><td>${mediaCell(r.k)}</td><td>${fa(r.n)}</td><td>${fa(Math.round(r.n/Math.max(1,s.n)*100))}</td><td>${fa(Math.round(r.sumV/totV*100))}</td><td>${fa(Math.round(r.sumR/totR*100))}</td></tr>`));
- const [a,b]=rangeBounds();const dates=datesBetween(a==='0000-01-01'?coverageStart():a,b,14);
- const prod=`<h2>تولید روزانه، ${platLbl()}</h2>`+tbl(['رسانه',...dates.map(d=>faDay(d))],
-  brands.map(br=>`<tr><td>${mediaCell(br)}</td>${dates.map(d=>`<td>${fa(posts.filter(p=>p.c===br&&p.d===d).length)}</td>`).join('')}</tr>`));
- h+=`<div class="cols"><div>${prod}</div><div>${shareTbl}</div></div>`;
- if(F.platform!=='ig')h+=postTable(topBy(posts.filter(p=>p.s==='tg'),'v',8),'پربازدیدترین پست‌های تلگرام در بازه');
- if(F.platform!=='tg')h+=postTable(topBy(posts.filter(p=>p.s==='ig'),'v',8),'پربازدیدترین ویدئوهای اینستاگرام در بازه');
- const grpTbl=(title,rows)=>`<h2>${title}</h2>`+tbl(['گروه','تعداد','میانهٔ بازدید','میانهٔ درگیری'],
-  rows.map(r=>`<tr><td>${r.k}</td><td>${fa(r.n)}</td><td>${fa(r.medVtg!=null?r.medVtg:r.medVig)}</td><td>${fa(r.medEng)}</td></tr>`));
- if(posts.length)h+=`<div class="cols3"><div>${grpTbl('قالب محتوا',groupRows(posts,p=>p.f))}</div>
- <div>${grpTbl('مضمون محتوا',groupRows(posts,p=>p.th||'سایر'))}</div>
- <div>${grpTbl('ساعت انتشار',groupRows(posts,p=>hourBand(p.t)))}</div></div>`;
+ h+=mediaTiles(rows);
+ h+=`<div class="board-chart"><div>${bigChart()}</div><div>${shareDonut(rows)}</div></div>`;
+ const mini=(title,grp)=>`<div class="mini-panel"><h2>${title}</h2>`+tbl(['گروه','تعداد','میانهٔ بازدید','میانهٔ درگیری'],
+  grp.map(r=>`<tr><td>${r.k}</td><td>${fa(r.n)}</td><td>${fa(r.medVtg!=null?r.medVtg:r.medVig)}</td><td>${fa(r.medEng)}</td></tr>`))+`</div>`;
+ if(posts.length)h+=`<div class="cols3" style="margin-top:6px">${mini('قالب محتوا',groupRows(posts,p=>p.f))}${mini('مضمون محتوا',groupRows(posts,p=>p.th||'سایر'))}${mini('ساعت انتشار',groupRows(posts,p=>hourBand(p.t)))}</div>`;
+ const topCols=[];
+ if(F.platform!=='ig')topCols.push(`<div>${postTable(topBy(posts.filter(p=>p.s==='tg'),'v',6),'پربازدیدترین پست‌های تلگرام در بازه')}</div>`);
+ if(F.platform!=='tg')topCols.push(`<div>${postTable(topBy(posts.filter(p=>p.s==='ig'),'v',6),'پربازدیدترین ویدئوهای اینستاگرام در بازه')}</div>`);
+ if(topCols.length)h+=`<div class="cols">${topCols.join('')}</div>`;
  h+=insightHtml(posts,prev,rangeLbl());
- if(A.per_media&&F.range==='all'){
-  const bw=x=>x?`${x.k} (${fa(x.med)}، ${fa(x.n)} پست)`:'داده کم است';
-  h+=`<h2>بهترین ساعت و روز و مضمون و قالب هر رسانه، همهٔ داده</h2>`+tbl(
-  ['رسانه','بهترین ساعت','بهترین روز','مضمون پرنتیجه','مضمون کم‌نتیجه','قالب برنده','فاصلهٔ میانهٔ پست‌ها','روز خاموش از ۱۴ روز'],
-  Object.entries(A.per_media).filter(([br])=>brands.includes(br)).map(([br,m])=>
-   `<tr><td>${mediaCell(br)}</td><td>${bw(m.best_hour)}</td><td>${bw(m.best_weekday)}</td><td>${bw(m.theme_best)}</td><td>${bw(m.theme_worst)}</td><td>${bw(m.format_best)}</td><td>${m.med_gap_hours==null?'—':fa1(m.med_gap_hours)+' ساعت'}</td><td>${fa(m.silent_days_14)}</td></tr>`));
- }
- if(F.platform!=='tg')h+=igAudienceHtml();
+ if(D.morning_analysis&&D.morning_analysis.text&&!F.media&&!F.platform)
+  h+=`<div class="panel analysis-box"><h2 style="margin-top:0">تحلیل امروز</h2><p>${esc(D.morning_analysis.text)}</p></div>`;
  const fc=Object.entries(A.forecast||{}).filter(([k,v])=>v.in_7d!=null&&(!F.platform||k.startsWith(F.platform+'|')));
  h+=`<h2>پیش‌بینی رشد</h2>`+(fc.length
   ?tbl(['حساب','اکنون','رشد روزانه','پیش‌بینی هفت روز دیگر'],fc.map(([k,v])=>`<tr><td dir="ltr">${k}</td><td>${fa(v.now)}</td><td>${fa1(v.per_day)}</td><td>${fa(v.in_7d)} (${fa(v.in_7d_low)} تا ${fa(v.in_7d_high)})</td></tr>`))
@@ -763,12 +767,12 @@ function analysis(){
  h+=analyticsHtml();
  app().innerHTML=h;
 }
-function methods(){
+function definitionsHtml(){
  const posts=D.posts||[],tg=posts.filter(p=>p.s==='tg'),ig=posts.filter(p=>p.s==='ig');
- app().innerHTML=`<h2>تعریف‌ها و پوشش داده</h2><p class="lbl">فیلتر فعلی: ${scopeLbl()}</p>
+ return `<p class="lbl">فیلتر فعلی: ${scopeLbl()}</p>
  ${cards([[fa(posts.length),'پست خوانده‌شده'],[fa(tg.length),'تلگرام'],[fa(ig.length),'اینستاگرام'],
  [faDate(posts.map(p=>p.d).sort()[0]),'آغاز داده'],[faDate(lastDate()),'تازه‌ترین پست'],[fa(((window.SNAP||{}).snapshots||[]).length),'برداشت تلگرام ذخیره‌شده']])}
- <p>فیلتر سراسری بالای همهٔ صفحه‌ها کار می‌کند: بازه، رسانه و پلتفرم. هر عدد و نمودار هر تب از همان فیلتر حساب می‌شود، مگر جایی که صریح نوشته شده «همهٔ داده» یا «عدد امروز»؛ مشترک و فالوئر همیشه عدد امروزند، چون گذشته‌شان فقط از آغاز برداشت‌ها ثبت شده است.</p>
+ <p>فیلتر سراسری در سربرگ، کنار عنوان و تب‌ها، روی همهٔ صفحه‌ها کار می‌کند: بازه، رسانه و پلتفرم. هر عدد و نمودار هر تب از همان فیلتر حساب می‌شود، مگر جایی که صریح نوشته شده «همهٔ داده» یا «عدد امروز»؛ مشترک و فالوئر همیشه عدد امروزند، چون گذشته‌شان فقط از آغاز برداشت‌ها ثبت شده است.</p>
  <p>مضمون هر پست از متن آغاز آن و با دسته‌های ثابت معلوم می‌شود: نفت و انرژی، بانک و ارز، بورس و بازار، بودجه و دولت، مسکن و خودرو، سیاست و مجلس، فرهنگ و سینما، طنز، ورزش، بین‌الملل، اجتماعی و سایر. دسته‌ای که واژه‌هایش در متن بیشتر آمده برنده است؛ اگر هیچ‌کدام نیامده باشد «سایر» است.</p>
  <p>قالب تلگرام از خود پیام خوانده می‌شود: عکس، ویدئو، کاروسل (آلبوم چندعکسی)، متن، فایل، نظرسنجی، صدا و فورواردی. «رسانهٔ پشتیبانی‌نشده» یعنی تلگرام آن رسانه را در پیش‌نمایش عمومی نشان نمی‌دهد و فقط در خود برنامه دیده می‌شود.</p>
  <p>«خوانده نشد» یعنی در آن برداشت عدد دیده نشد، نه صفر. «—» یعنی آن عدد برای آن قالب نیست، مثل بازدید برای عکس اینستاگرام.</p>
@@ -778,6 +782,10 @@ function methods(){
  <p>هفته از شنبه تا جمعه و ماه، ماه شمسی است. تاریخ‌ها شمسی و ساعت‌ها به وقت تهران‌اند.</p>
  <p>آنچه هنوز دیده نمی‌شود: دسترسی و بینندهٔ یکتای اینستاگرام، ذخیره و اشتراک، جمعیت‌شناسی و ساعت فعالیت مخاطب، بازدید سایت و آمار داخلی تلگرام؛ این‌ها بدون دسترسی مدیریتی یا اتصال آنالیتیکس به دست نمی‌آیند و در گزارش حدس زده نمی‌شوند.</p>`;
 }
+function openDefs(){if(!D)return;document.getElementById('defsBody').innerHTML=definitionsHtml();
+ document.getElementById('defsOverlay').classList.add('open')}
+function closeDefs(){document.getElementById('defsOverlay').classList.remove('open')}
+document.addEventListener&&document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDefs()});
 function mediaDetail(brand){
  const c=D.channels.find(x=>x.name===brand)||{};
  const p=((D.instagram||{}).pages||[]).find(x=>x.brand===brand)||{};
