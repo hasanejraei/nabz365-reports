@@ -152,10 +152,25 @@ def message_format(block):
         fmt = 'صدا'
     elif 'tgme_widget_message_sticker' in block:
         fmt = 'استیکر'
+    elif 'message_media_not_supported' in block:
+        # Telegram's public preview renders this media type only as
+        # "Please open Telegram to view this post" (verified on
+        # EcoTimes_Official/682 and movie_times_official1/269,
+        # 2026-12-27): the format is known to be a media type the
+        # public preview does not support, never "unknown".
+        fmt = 'رسانهٔ پشتیبانی‌نشده'
+    elif 'tgme_widget_message_location' in block:
+        fmt = 'مکان'
+    elif 'tgme_widget_message_contact' in block:
+        fmt = 'مخاطب'
+    elif 'tgme_widget_message_invoice' in block:
+        fmt = 'صورتحساب'
+    elif 'tgme_widget_message_game' in block:
+        fmt = 'بازی'
     elif 'tgme_widget_message_text' in block:
         fmt = 'متن'
     else:
-        fmt = 'نامشخص'
+        fmt = 'رسانهٔ پشتیبانی‌نشده'
     if forwarded and fmt in ('عکس', 'ویدئو', 'کاروسل'):
         fmt += ' فورواردی'
     return fmt, photos, videos
