@@ -1,25 +1,81 @@
 name: daily-telegram-snapshot
 on:
   schedule:
-    - cron: "*/5 * * * *" # every 5 minutes
+    # GitHub drops many */5 schedule events. Six offset hourly chances plus
+    # the in-job loop below keep snapshots flowing: one run collects every
+    # 5 minutes for ~55 minutes while the next trigger waits in the queue.
+    - cron: "7 * * * *"
+    - cron: "17 * * * *"
+    - cron: "27 * * * *"
+    - cron: "37 * * * *"
+    - cron: "47 * * * *"
+    - cron: "57 * * * *"
   workflow_dispatch:
+    inputs:
+      iterations:
+        description: "Snapshots in this run"
+        required: false
+        default: "11"
+      interval_seconds:
+        description: "Seconds between snapshots"
+        required: false
+        default: "300"
+  repository_dispatch:
+    types: [telegram-snapshot]
 permissions:
   contents: write
+concurrency:
+  group: telegram-snapshot-loop
+  cancel-in-progress: false
 jobs:
   snapshot:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install cryptography
-      - run: python collect_telegram.py
+      - name: Collect snapshots in a loop
         env:
           REPORT_PASSWORD: ${{ secrets.REPORT_PASSWORD }}
-      - run: |
+          ITERATIONS: ${{ inputs.iterations }}
+          INTERVAL_SECONDS: ${{ inputs.interval_seconds }}
+        run: |
+          set -u
+          iterations="${ITERATIONS:-11}"
+          interval="${INTERVAL_SECONDS:-300}"
+          [ -n "$iterations" ] || iterations=11
+          [ -n "$interval" ] || interval=300
           git config user.name "nabz365-reports"
           git config user.email "actions@github.com"
-          git add data/bundle.enc.json
-          git diff --cached --quiet || git commit -m "daily telegram snapshot"
-          git push
+          echo "iterations=$iterations interval_seconds=$interval"
+          for i in $(seq 1 "$iterations"); do
+            started=$(date +%s)
+            echo "--- snapshot $i/$iterations at $(date -u +%FT%TZ)"
+            git pull --rebase --autostash origin main || true
+            if python collect_telegram.py; then
+              git add data/bundle.enc.json
+              if git diff --cached --quiet; then
+                echo "no data change"
+              else
+                git commit -m "daily telegram snapshot"
+                pushed=0
+                for attempt in 1 2 3; do
+                  if git push origin HEAD:main; then pushed=1; break; fi
+                  echo "push failed, rebasing (attempt $attempt)"
+                  git pull --rebase origin main || true
+                  sleep 5
+                done
+                [ "$pushed" = 1 ] || echo "WARNING: snapshot $i could not be pushed"
+              fi
+            else
+              echo "WARNING: collector failed on snapshot $i"
+            fi
+            if [ "$i" -lt "$iterations" ]; then
+              elapsed=$(( $(date +%s) - started ))
+              wait=$(( interval - elapsed ))
+              [ "$wait" -gt 0 ] && sleep "$wait"
+            fi
+          done
