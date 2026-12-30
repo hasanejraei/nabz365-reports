@@ -88,6 +88,17 @@ body.d10 .gcard{backdrop-filter:blur(10px)}
 .totcard .num{font-size:clamp(50px,7vw,74px);font-weight:900;line-height:1.2}
 @media(max-width:820px){.mgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.mgrid{grid-template-columns:1fr}th,td{padding:6px;font-size:12.5px}.panel{padding:20px}.badge{width:54px;height:54px;font-size:26px}.rnum{min-width:84px}.brow .bn{min-width:78px}}
+
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);font-size:13.5px;line-height:1.75}
+.ccard .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ccard .nm{font-family:Sahel;font-weight:700;font-size:17px}
+.ccard .nums{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}
+.ccard .nums b{font-family:Sahel;font-size:21px}
+.mini{display:flex;gap:4px;align-items:flex-end;height:26px;margin:6px 0 2px}
+.mini i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+.fbar{display:flex;height:9px;border-radius:99px;overflow:hidden;margin:6px 0}
+.fbar i{display:block;height:100%}
 </style>
 </head>
 <body class="d9">
@@ -133,7 +144,7 @@ function hero(){
  const rows=mediaRows();if(!rows.length)return '';
  const totIg=rows.reduce((a,r)=>a+(r.followers||0),0);
  const known=rows.filter(r=>r.subs!=null),totTg=known.reduce((a,r)=>a+r.subs,0);
- const tgLbl=known.length<rows.length?'مشترک تلگرام، بدون تراستی تایمز':'مشترک تلگرام، شش کانال';
+ const tgLbl='مشترک تلگرام، شش کانال';
  const max=Math.max(...rows.map(r=>r.followers||0));
  if(design==='d9'){
   let a=-Math.PI/2;const R=128,C=160,paths=rows.map(r=>{const f=(r.followers||0)/totIg,a2=a+f*2*Math.PI;const x1=C+R*Math.cos(a),y1=C+R*Math.sin(a),x2=C+R*Math.cos(a2),y2=C+R*Math.sin(a2);const d=`M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${f>.5?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;a=a2;return `<path d="${d}" fill="none" stroke="${col(r.brand)[1]}" stroke-width="52" stroke-linecap="round"/>`}).join('');
@@ -176,13 +187,15 @@ function render(){
 const app=()=>document.getElementById('app');
 function cards(list){return `<div class="grid">${list.map(([v,l])=>`<div class="card"><div class="big">${v}</div><div class="lbl">${l}</div></div>`).join('')}</div>`}
 function today(){
- const ch=D.channels.filter(c=>c.subs),subs=ch.reduce((s,c)=>s+c.subs,0);
- const top=[...D.items].filter(i=>i.views<1000).sort((a,b)=>b.views-a.views).slice(0,5);
- const viral=D.items.filter(i=>i.views>=1000);
- app().innerHTML=hero()+`<p class="lbl">برداشت پایهٔ تلگرام، ${faDate(D.daily_dates[0])} تا ${faDate(D.daily_dates[D.daily_dates.length-1])}</p>`+cards([[fa(subs),'مجموع مشترک پنج کانال تلگرام، بدون تراستی تایمز'],[fa(39),`پست در ${faDate('2026-12-28')}، پنج کانال`],[fa(92),`پست از ${faDate('2026-12-26')} تا ${faDate('2026-12-28')}، پنج کانال`],[fa(270),`پست از ${faDate('2026-12-19')} تا ${faDate('2026-12-25')}، پنج کانال`],['خوانده نشد','مشترک تراستی تایمز در این برداشت']])
- +``
- +`<h2>پربازدیدترین پست‌های پایه، بدون پست‌های بالای ۱٬۰۰۰ بازدید</h2>`+itemTable(top)
- +`<h2>پست‌های بالای ۱٬۰۰۰ بازدید در برداشت پایه</h2><p>${viral.map(i=>`${nameFa(i.channel)}، ${faDate(i.date)}: ${fa(i.views)} بازدید — ${i.topic}`).join('<br>')}</p>`;
+ const subs=D.channels.reduce((a,c)=>a+(c.subs||0),0);
+ const dates=D.daily_dates,last=dates[dates.length-1];
+ const dayCount=d=>D.channels.reduce((a,c)=>a+(((D.daily[c.name]||[])[dates.indexOf(d)])||0),0);
+ const top=[...D.items].filter(i=>i.views!=null&&i.views<1000).sort((a,b)=>b.views-a.views).slice(0,5);
+ const viral=D.items.filter(i=>i.views>=1000).sort((a,b)=>b.views-a.views).slice(0,8);
+ app().innerHTML=hero()+`<p class="lbl">تلگرام، ${faDate(dates[0])} تا ${faDate(last)} · ${fa(D.items.length)} پست خوانده‌شده از شش کانال</p>`
+ +cards([[fa(subs),'مجموع مشترک شش کانال تلگرام'],[fa(dayCount(last)),`پست تلگرام در ${faDate(last)}`],[fa(dates.reduce((a,d)=>a+dayCount(d),0)),`پست تلگرام در ده روز گذشته`],[fa((D.posts||[]).filter(p=>p.s==='ig').length),'پست اینستاگرام خوانده‌شده']])
+ +`<h2>پربازدیدترین پست‌های تلگرام، بدون پست‌های بالای ۱٬۰۰۰ بازدید</h2>`+itemTable(top)
+ +`<h2>پست‌های بالای ۱٬۰۰۰ بازدید تلگرام</h2><p>${viral.map(i=>`${nameFa(i.channel)}، ${faDate(i.date)}: ${fa(i.views)} بازدید — ${i.topic}`).join('<br>')}</p>`;
 }
 function itemTable(list){
  return `<table><tr><th>کانال</th><th>تاریخ</th><th>موضوع</th><th>قالب</th><th>بازدید</th><th>واکنش</th></tr>`+
@@ -193,13 +206,13 @@ function daily(){
  let h=`<h2>تولید روزانهٔ هر کانال، ${faDate(D.daily_dates[0])} تا ${faDate(D.daily_dates[D.daily_dates.length-1])}</h2><table><tr><th>کانال</th>${D.daily_dates.map(d=>`<th title="${faDate(d)}">${faDay(d)}</th>`).join('')}</tr>`;
  for(const c of D.channels){const row=D.daily[c.name]||[];h+=`<tr><td><span class="dot" style="background:linear-gradient(135deg,${col(c.name)[0]},${col(c.name)[1]})"></span>${nameFa(c.name)}</td>${row.map(v=>`<td>${v==null?'خوانده نشد':fa(v)}</td>`).join('')}</tr>`}
  h+=`</table>`;
- h+=`<h2>جمع تولید هر روز، پنج کانال بدون تراستی تایمز</h2>`;
+ h+=`<h2>جمع تولید هر روز، شش کانال</h2>`;
  D.daily_dates.forEach((d,i)=>{const s=D.channels.reduce((a,c)=>a+((D.daily[c.name]||[])[i]||0),0);
   h+=`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="min-width:170px">${faDate(d)}</span><div class="bar" style="flex:1"><i style="width:${s/60*100}%"></i></div><b>${fa(s)}</b></div>`});
  app().innerHTML=h;
 }
 function weekly(){
- let h=`<p class="lbl">میانه‌ها از ۲۰ پست پایهٔ هر کانال، ${faDate(D.daily_dates[0])} تا ${faDate(D.daily_dates[D.daily_dates.length-1])}؛ تراستی تایمز در این برداشت خوانده نشد.</p><table><tr><th>کانال</th><th>مشترک</th><th>پست ${faDay('2026-12-26')} تا ${faDay('2026-12-28')}</th><th>پست ${faDay('2026-12-19')} تا ${faDay('2026-12-25')}</th><th>میانگین پست روزانه، ${faDay('2026-12-19')} تا ${faDay('2026-12-25')}</th><th>میانهٔ بازدید، ۲۰ پست</th><th>میانهٔ واکنش، ۲۰ پست</th></tr>`;
+ let h=`<p class="lbl">میانه‌ها از ۲۰ پست آخر هر کانال، ${faDate(D.daily_dates[0])} تا ${faDate(D.daily_dates[D.daily_dates.length-1])}.</p><table><tr><th>کانال</th><th>مشترک</th><th>پست ${faDay('2026-12-26')} تا ${faDay('2026-12-28')}</th><th>پست ${faDay('2026-12-19')} تا ${faDay('2026-12-25')}</th><th>میانگین پست روزانه، ${faDay('2026-12-19')} تا ${faDay('2026-12-25')}</th><th>میانهٔ بازدید، ۲۰ پست</th><th>میانهٔ واکنش، ۲۰ پست</th></tr>`;
  for(const c of D.channels)h+=`<tr><td><span class="dot" style="background:linear-gradient(135deg,${col(c.name)[0]},${col(c.name)[1]})"></span>${nameFa(c.name)}</td><td>${fa(c.subs)}</td><td>${fa(c.posts_cur)}</td><td>${fa(c.posts_prev)}</td><td>${c.posts_prev?fa((c.posts_prev/7).toFixed(1)):'خوانده نشد'}</td><td>${fa(c.med_views)}</td><td>${fa(c.med_react)}</td></tr>`;
  app().innerHTML=h+`</table>`;
 }
@@ -208,12 +221,28 @@ function monthly(){
  ;
 }
 function channels(){
- let h=`<div class="grid">`;
+ const pages=(D.instagram||{}).pages||[];
+ let h=`<p class="lbl">شش رسانه، تلگرام و اینستاگرام کنار هم · نمودار کوچک: پست تلگرام در ده روز گذشته</p><div class="cgrid">`;
  for(const c of D.channels){
-  const items=D.items.filter(i=>i.channel===c.name&&i.views<1000);
-  h+=`<div class="card" style="border-top:6px solid ${col(c.name)[1]}"><b><span class="dot" style="background:linear-gradient(135deg,${col(c.name)[0]},${col(c.name)[1]})"></span>${nameFa(c.name)}</b><div class="lbl" dir="ltr" style="text-align:right">${c.handle}</div>
-  <div class="big">${fa(c.subs)}</div><div class="lbl">مشترک</div>
-  <p>میانهٔ بازدید پست‌های پایه: ${fa(c.med_views)}<br>میانهٔ واکنش پست‌های پایه: ${fa(c.med_react)}<br>پست زیر ۱٬۰۰۰ بازدید، ${faDay(D.daily_dates[0])} تا ${faDay(D.daily_dates[D.daily_dates.length-1])}: ${fa(items.length)}<br>اینستاگرام: <span dir="ltr">${c.ig}</span></p></div>`;
+  const p=pages.find(x=>x.brand===c.name)||{};
+  const daily=D.daily[c.name]||[],mx=Math.max(1,...daily.filter(v=>v!=null));
+  const fmts=Object.entries(c.formats||{}).sort((a,b)=>b[1]-a[1]);
+  const tot=fmts.reduce((a,[,n])=>a+n,0)||1;
+  const posts=(D.posts||[]).filter(x=>x.c===c.name);
+  const themes={};posts.forEach(x=>themes[x.th]=(themes[x.th]||0)+1);
+  const topThemes=Object.entries(themes).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const best=[...posts].filter(x=>x.s==='tg'&&x.v!=null).sort((a,b)=>b.v-a.v)[0];
+  h+=`<div class="ccard" style="border-top:5px solid ${col(c.name)[1]}">
+  <div class="hd"><span class="dot" style="background:linear-gradient(135deg,${col(c.name)[0]},${col(c.name)[1]})"></span><span class="nm">${nameFa(c.name)}</span><span class="lbl" dir="ltr">${c.handle}</span></div>
+  <div class="nums"><span>تلگرام <b>${fa(c.subs)}</b> مشترک</span><span>اینستاگرام <b>${fa(p.followers)}</b> فالوئر</span></div>
+  <div class="mini">${daily.map(v=>`<i title="${v==null?'خوانده نشد':fa(v)}" style="height:${v==null?2:Math.max(8,v/mx*100)}%;background:linear-gradient(180deg,${col(c.name)[1]},${col(c.name)[0]})"></i>`).join('')}</div>
+  <div>پست تلگرام: سه روز آخر ${fa(c.posts_cur)} · هفت روز پیش از آن ${fa(c.posts_prev)} · خوانده‌شده ${fa(c.items_read)}</div>
+  <div>میانهٔ بازدید تلگرام ${fa(c.med_views)} · میانهٔ واکنش ${fa(c.med_react)} · میانهٔ پسند اینستاگرام ${fa(p.med_likes)} · نرخ درگیری ${fa(p.engagement_rate_med_pct)}٪</div>
+  <div class="fbar">${fmts.map(([f,n],i)=>`<i title="${f} ${fa(n)}" style="width:${n/tot*100}%;background:${col(c.name)[i%3]};opacity:${1-i*.18}"></i>`).join('')}</div>
+  <div class="lbl">قالب تلگرام: ${fmts.map(([f,n])=>`${f} ${fa(n)}`).join(' · ')}</div>
+  <div class="lbl">مضمون‌های اصلی: ${topThemes.map(([t,n])=>`${t} ${fa(n)}`).join(' · ')}</div>
+  ${best?`<div class="lbl">پربازدیدترین پست تلگرام: <a href="${best.u}" target="_blank" rel="noopener">${best.x}</a> (${fa(best.v)} بازدید)</div>`:''}
+  </div>`;
  }
  app().innerHTML=h+`</div>`;
 }
@@ -221,7 +250,7 @@ function instagram(){
  const ig=D.instagram||{};
  const pages=ig.pages||[];
  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const typeFa=t=>t==='video'?'ویدئو':t==='carousel'?'چندعکسی':'عکس';
+ const typeFa=t=>t==='video'?'ویدئو':t==='carousel'?'کاروسل':t==='image'?'عکس':'نامشخص';
  const postRows=list=>(list||[]).map(b=>`<tr><td>${faDate((b.created_at||'').slice(0,10))}</td><td><a href="${b.url}" target="_blank" rel="noopener">${esc(b.caption)}</a>${b.location?` <span class="tag">${esc(b.location)}</span>`:''}</td><td>${typeFa(b.media_type)}</td><td>${fa(b.likes)}</td><td>${fa(b.comments)}</td><td>${b.media_type==='video'?fa(b.play_count):'—'}</td></tr>`).join('');
  let h=`<h2>اینستاگرام</h2><p class="lbl">آخرین برداشت: ${faTime(ig.observed_at_utc)} · میانه و میانگین هر صفحه از همهٔ پست‌های خوانده‌شدهٔ همان صفحه است.</p>`
  
@@ -245,24 +274,61 @@ function instagram(){
 }
 
 function items(){
- app().innerHTML=`<div class="filters">
- <input id="q" placeholder="جست‌وجو در موضوع…" oninput="drawItems()">
- <select id="ch" onchange="drawItems()"><option value="">همهٔ کانال‌ها</option>${[...new Set(D.items.map(i=>i.channel))].map(c=>`<option value="${c}">${nameFa(c)}</option>`).join('')}</select>
- <select id="fm" onchange="drawItems()"><option value="">همهٔ قالب‌ها</option>${[...new Set(D.items.map(i=>i.format))].map(c=>`<option>${c}</option>`).join('')}</select>
+ const posts=D.posts||[];
+ const uniq=k=>[...new Set(posts.map(p=>p[k]).filter(Boolean))];
+ app().innerHTML=`<p class="lbl">تک‌تک پست‌های خوانده‌شدهٔ تلگرام و اینستاگرام؛ متن هر پست بریدهٔ کوتاه آغاز آن است.</p>
+ <div class="filters">
+ <input id="q" placeholder="جست‌وجو در متن…" oninput="drawItems()">
+ <select id="pf" onchange="drawItems()"><option value="">تلگرام و اینستاگرام</option><option value="tg">تلگرام</option><option value="ig">اینستاگرام</option></select>
+ <select id="ch" onchange="drawItems()"><option value="">همهٔ رسانه‌ها</option>${uniq('c').map(c=>`<option value="${c}">${nameFa(c)}</option>`).join('')}</select>
+ <select id="pd" onchange="drawItems()"><option value="">همهٔ بازه</option><option value="day">امروز</option><option value="week">هفت روز گذشته</option></select>
+ <select id="fm" onchange="drawItems()"><option value="">همهٔ قالب‌ها</option>${uniq('f').map(c=>`<option>${c}</option>`).join('')}</select>
+ <select id="th" onchange="drawItems()"><option value="">همهٔ مضمون‌ها</option>${uniq('th').map(c=>`<option>${c}</option>`).join('')}</select>
  </div><div id="ilist"></div>`;drawItems();
 }
 function drawItems(){
- const q=document.getElementById('q').value,ch=document.getElementById('ch').value,fm=document.getElementById('fm').value;
- const list=D.items.filter(i=>(!q||i.topic.includes(q))&&(!ch||i.channel===ch)&&(!fm||i.format===fm));
- document.getElementById('ilist').innerHTML=`<p class="lbl">${fa(list.length)} محتوا از ${fa(D.items.length)} محتوای پایه، ${faDate(D.daily_dates[0])} تا ${faDate(D.daily_dates[D.daily_dates.length-1])}</p>`+itemTable(list);
+ const q=document.getElementById('q').value,pf=document.getElementById('pf').value,
+ ch=document.getElementById('ch').value,pd=document.getElementById('pd').value,
+ fm=document.getElementById('fm').value,th=document.getElementById('th').value;
+ const posts=D.posts||[],last=posts.map(p=>p.d).sort().pop();
+ const weekAgo=last?new Date(new Date(last)-6*864e5).toISOString().slice(0,10):'';
+ const list=posts.filter(p=>(!q||p.x.includes(q))&&(!pf||p.s===pf)&&(!ch||p.c===ch)
+  &&(!fm||p.f===fm)&&(!th||p.th===th)
+  &&(!pd||(pd==='day'?p.d===last:p.d>=weekAgo)))
+  .sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+ const cnt=k=>{const m={};list.forEach(p=>m[p[k]]=(m[p[k]]||0)+1);
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([x,n])=>`${x} ${fa(n)}`).join(' · ')};
+ document.getElementById('ilist').innerHTML=
+ `<p class="lbl">${fa(list.length)} پست از ${fa(posts.length)} پست خوانده‌شده<br>قالب: ${cnt('f')}<br>مضمون: ${cnt('th')}</p>`
+ +`<table><tr><th>رسانه</th><th>زمان</th><th>متن</th><th>قالب</th><th>مضمون</th><th>بازدید</th><th>پسند/واکنش</th><th>دیدگاه</th></tr>`
+ +list.slice(0,300).map(p=>`<tr><td><span class="dot" style="background:linear-gradient(135deg,${col(p.c)[0]},${col(p.c)[1]})"></span>${nameFa(p.c)}<br><span class="lbl">${p.s==='tg'?'تلگرام':'اینستاگرام'}</span></td><td>${faDate(p.d)}<br><span class="lbl">${fa(p.t)}</span></td><td><a href="${p.u}" target="_blank" rel="noopener">${p.x||'—'}</a></td><td>${p.f}</td><td>${p.th}</td><td>${p.v==null?'—':fa(p.v)}</td><td>${fa(p.r)}</td><td>${p.cm==null?'—':fa(p.cm)}</td></tr>`).join('')
+ +`</table>${list.length>300?`<p class="lbl">۳۰۰ پست تازه‌تر نشان داده شد؛ با پالایش‌ها کمترش کن.</p>`:''}`;
 }
+function outcome(){
+ const posts=D.posts||[];if(!posts.length)return '';
+ const last=posts.map(p=>p.d).sort().pop();
+ const weekAgo=new Date(new Date(last)-6*864e5).toISOString().slice(0,10);
+ const brands=[...new Set(posts.map(p=>p.c))];
+ const cell=list=>{
+  if(!list.length)return '—';
+  const cnt=k=>{const m={};list.forEach(p=>m[p[k]]=(m[p[k]]||0)+1);
+   return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([x,n])=>`${x} ${fa(n)}`).join('، ')};
+  return `${fa(list.length)} پست<br><span class="lbl">${cnt('f')}<br>${cnt('th')}</span>`};
+ let h=`<h2>برآیند هر رسانه: امروز و هفت روز گذشته</h2><p class="lbl">امروز ${faDate(last)} · هفت روز گذشته ${faDate(weekAgo)} تا ${faDate(last)} · قالب و مضمون‌های اصلی هر بازه، تلگرام و اینستاگرام با هم</p><table><tr><th>رسانه</th><th>امروز</th><th>هفت روز گذشته</th></tr>`;
+ for(const b of brands){
+  const mine=posts.filter(p=>p.c===b);
+  h+=`<tr><td><span class="dot" style="background:linear-gradient(135deg,${col(b)[0]},${col(b)[1]})"></span>${nameFa(b)}</td><td>${cell(mine.filter(p=>p.d===last))}</td><td>${cell(mine.filter(p=>p.d>=weekAgo))}</td></tr>`;
+ }
+ return h+`</table>`;
+}
+
 function analysis(){
  const it=D.items.filter(i=>i.views<1000);
  const grp=(key)=>{const m={};it.forEach(i=>{const k=key(i);(m[k]=m[k]||[]).push(i)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
  const tbl=(title,rows)=>`<h2>${title}</h2><table><tr><th>گروه</th><th>تعداد</th><th>میانهٔ بازدید</th><th>میانهٔ واکنش</th><th>واکنش در هزار بازدید</th></tr>`+
   rows.map(([k,v])=>`<tr><td>${k}</td><td>${fa(v.length)}</td><td>${fa(med(v.map(i=>i.views)))}</td><td>${fa(med(v.map(i=>i.reactions)))}</td><td>${fa(Math.round(med(v.map(i=>i.views?i.reactions/i.views*1000:0))))}</td></tr>`).join('')+`</table>`;
  let h=`<p class="lbl">از ${fa(it.length)} پست پایهٔ زیر ۱٬۰۰۰ بازدید، ${faDate(D.daily_dates[0])} تا ${faDate(D.daily_dates[D.daily_dates.length-1])}؛ میانهٔ هر گروه از پست‌های همان گروه است.</p>`;
- h+=tbl('قالب محتوا',grp(i=>i.format));
+ h+=tbl('قالب محتوای تلگرام',grp(i=>i.format));h+=tbl('مضمون محتوای تلگرام',grp(i=>i.theme||'سایر'));
  h+=tbl('ساعت انتشار',grp(i=>{const hh=parseInt(i.time);return hh<6?'نیمه‌شب تا ۶':hh<12?'۶ تا ۱۲':hh<18?'۱۲ تا ۱۸':'۱۸ تا نیمه‌شب'}));
  h+=tbl('سهم دسترسی هر کانال',D.channels.filter(c=>c.subs).map(c=>[nameFa(c.name)+'؛ میانهٔ بازدید نسبت به مشترک',it.filter(i=>i.channel===c.name).map(i=>({...i,views:Math.round(i.views/c.subs*100)}))]).map(([k,v])=>[k+' (درصد)',v]));
  const words={};it.forEach(i=>i.topic.split(/\s+/).forEach(w=>{if(w.length>3)words[w]=(words[w]||0)+1}));
@@ -272,7 +338,7 @@ function analysis(){
 }
 
 function methods(){
- app().innerHTML=`<p>«خوانده نشد» یعنی در آن برداشت عدد دیده نشد، نه صفر. «—» یعنی آن عدد برای آن قالب نیست، مثل بازدید برای عکس.</p><p>میانه یعنی عدد وسط پست‌ها؛ نیمی بالاتر و نیمی پایین‌ترند.</p><p>نرخ درگیری یعنی میانهٔ (پسند+دیدگاه) هر پست تقسیم بر دنبال‌کننده، به درصد.</p><p>تاریخ‌ها شمسی و ساعت‌ها به وقت تهران‌اند.</p>`;
+ app().innerHTML=`<p>مضمون هر پست از متن آغاز آن و با دسته‌های ثابت معلوم می‌شود: نفت و انرژی، بانک و ارز، بورس و بازار، بودجه و دولت، مسکن و خودرو، سیاست و مجلس، فرهنگ و سینما، طنز، ورزش، بین‌الملل، اجتماعی و سایر. دسته‌ای که واژه‌هایش در متن بیشتر آمده برنده است؛ اگر هیچ‌کدام نیامده باشد «سایر» است.</p><p>قالب تلگرام از خود پیام خوانده می‌شود: عکس، ویدئو، کاروسل (آلبوم چندعکسی)، متن، فایل، نظرسنجی، صدا و فورواردی. «نامشخص» فقط وقتی است که در پیش‌نمایش عمومی تلگرام نشانهٔ قالب دیده نشود.</p><p>«خوانده نشد» یعنی در آن برداشت عدد دیده نشد، نه صفر. «—» یعنی آن عدد برای آن قالب نیست، مثل بازدید برای عکس.</p><p>میانه یعنی عدد وسط پست‌ها؛ نیمی بالاتر و نیمی پایین‌ترند.</p><p>نرخ درگیری یعنی میانهٔ (پسند+دیدگاه) هر پست تقسیم بر دنبال‌کننده، به درصد.</p><p>تاریخ‌ها شمسی و ساعت‌ها به وقت تهران‌اند.</p>`;
 }
 </script>
 </body>
