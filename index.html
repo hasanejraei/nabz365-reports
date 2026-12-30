@@ -168,8 +168,9 @@ function hero(){
 
 const TABS=[['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['instagram','اینستاگرام'],['items','محتوا'],['analysis','تحلیل‌ها'],['methods','تعریف‌ها']];
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function unlock(){
- const pw=document.getElementById('pw').value,err=document.getElementById('pwerr');
+const REMEMBER_KEY='nabz-report-remember';
+async function unlock(pwArg){
+ const pw=pwArg||document.getElementById('pw').value,err=document.getElementById('pwerr');
  try{
   const bundle=await (await fetch('data/bundle.enc.json')).json();
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
@@ -177,13 +178,15 @@ async function unlock(){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(bundle.iv)},key,b64(bundle.ciphertext));
   const obj=JSON.parse(new TextDecoder().decode(pt));
   D=obj.data;window.SNAP=obj.snapshots;
+  try{localStorage.setItem(REMEMBER_KEY,JSON.stringify({pw:pw,exp:Date.now()+30*24*60*60*1000}))}catch(e){}
   document.getElementById('hd').classList.remove('hidden');
   const tg=(window.SNAP&&window.SNAP.snapshots||[]).map(x=>x.observed_at_utc).filter(Boolean).sort().pop();
   const ig=(D.instagram||{}).observed_at_utc;
   document.getElementById('lastobs').textContent='آخرین برداشت تلگرام: '+(tg?faTime(tg):'خوانده نشد')+' · اینستاگرام: '+(ig?faTime(ig):'خوانده نشد');
   render();
- }catch(e){err.textContent='پسورد درست نیست.'}
+ }catch(e){try{localStorage.removeItem(REMEMBER_KEY)}catch(_){} if(!pwArg)err.textContent='پسورد درست نیست.'}
 }
+(function(){try{const r=JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null');if(r&&r.pw&&r.exp>Date.now())unlock(r.pw);else localStorage.removeItem(REMEMBER_KEY)}catch(e){}})();
 function render(){
  document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${t}</button>`).join('');
  ({today,daily,weekly,monthly,channels,instagram,items,analysis,methods}[tab])();
