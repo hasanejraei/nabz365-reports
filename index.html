@@ -3,65 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نظام گزارش‌دهی رسانه‌های نبض ۳۶۵</title>
+<title>گزارش نبض</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1d2430;--muted:#6b7280;--accent:#b45309;--accent2:#1f3864;--line:#e5ddcb;--good:#15803d;--bad:#b91c1c}
 *{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
-header{background:linear-gradient(135deg,var(--accent2),#7c2d12);color:#fff;padding:28px 16px 20px}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:#fff;color:var(--ink);line-height:1.9}
+header{padding:24px 0 0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 14px}
-h1{margin:0;font-size:clamp(22px,4vw,36px);font-weight:900}
-.sub{opacity:.9;margin-top:4px}
+h1{margin:0;font-size:22px;font-weight:700}
+
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-nav button{font-family:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;cursor:pointer}
-nav button.on{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+nav button{font-family:inherit;font-size:14px;border:none;background:none;padding:4px 10px;cursor:pointer;color:var(--muted)}
+nav button.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.big{font-size:32px;font-weight:900;color:var(--accent2)}
+.card{padding:8px 0}
+.big{font-size:26px;font-weight:700}
 .lbl{color:var(--muted);font-size:14px}
-h2{color:var(--accent2);margin:26px 0 8px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+h2{font-size:16px;font-weight:700;margin:28px 0 8px}h3{font-size:14px;font-weight:700;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-th{background:var(--accent2);color:#fff}
+th{color:var(--muted);font-weight:400}
 tr:last-child td{border-bottom:none}
 .bar{height:14px;background:#efe7d6;border-radius:7px;overflow:hidden;min-width:60px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#f59e0b)}
-.note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:12px 16px;margin:14px 0}
+.note{color:var(--muted);font-size:14px;margin:12px 0}
 input,select{font-family:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .hidden{display:none}
-footer{color:var(--muted);font-size:13px;padding:30px 0 40px}
+
 .tag{display:inline-block;background:#efe7d6;border-radius:999px;padding:0 10px;font-size:12px}
-@media(max-width:640px){th,td{padding:6px;font-size:13px}.big{font-size:26px}}
+@media(max-width:640px){th,td{padding:6px;font-size:13px}.big{font-size:26px;font-weight:700}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>نظام گزارش‌دهی رسانه‌های نبض ۳۶۵</h1>
-<div class="sub">آمار روزانه، هفتگی (شنبه تا جمعه) و ماهانهٔ شش کانال تلگرام، شش صفحهٔ اینستاگرام و سایت nabz365.com — از یک دادهٔ برداشت روزانه</div>
-<div class="sub" id="fresh"></div>
-</div></header>
+<div class="wrap"><header id="hd" class="hidden"><h1>گزارش نبض</h1></header></div>
 <div class="wrap">
 <nav id="tabs"></nav>
 <main id="app">
-<div class="card" style="max-width:420px;margin:40px auto;text-align:center">
-<h2 style="margin-top:0">ورود به گزارش‌ها</h2>
-<p class="lbl">داده‌های این صفحه رمزگذاری شده‌اند؛ با پسورد گزارش باز می‌شوند.</p>
-<input id="pw" type="password" placeholder="پسورد گزارش" style="width:100%;text-align:center" onkeydown="if(event.key==='Enter')unlock()">
-<button onclick="unlock()" style="font-family:inherit;margin-top:12px;background:var(--accent2);color:#fff;border:none;border-radius:10px;padding:10px 28px;cursor:pointer;font-size:16px">باز کن</button>
-<p id="pwerr" style="color:var(--bad)"></p>
-</div>
+<div id="gate" style="min-height:100vh;display:flex;align-items:center;justify-content:center"><div style="text-align:center"><input id="pw" type="password" placeholder="رمز" style="width:220px;text-align:center" onkeydown="if(event.key==='Enter')unlock()"><div><button onclick="unlock()" style="font-family:inherit;margin-top:10px;background:none;border:1px solid var(--line);border-radius:10px;padding:6px 24px;cursor:pointer">ورود</button></div><p id="pwerr" style="color:var(--bad);font-size:14px"></p></div></div>
 </main>
-<footer>دادهٔ عمومی؛ تلگرام بدون لاگین و اینستاگرام با یک حساب عادی و بدون دسترسی مدیریت. عدد نامعلوم یعنی دیده نمی‌شود، نه صفر. تبلیغ پولی، درآمد، هزینهٔ تولید و نویسندهٔ محتوا بیرون از این نظام‌اند.</footer>
+
 </div>
 <script>
 const fa=n=>n==null?'نامعلوم':Number(n).toLocaleString('fa-IR');
 const med=a=>{a=[...a].sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 let D=null,tab='today';
-const TABS=[['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['instagram','اینستاگرام'],['items','کاوشگر محتوا'],['analysis','تحلیل‌ها'],['methods','روش و تعریف‌ها']];
+const TABS=[['today','امروز'],['daily','روزانه'],['weekly','هفتگی'],['monthly','ماهانه'],['channels','کانال‌ها'],['instagram','اینستاگرام'],['items','محتوا'],['analysis','تحلیل‌ها'],['methods','تعریف‌ها']];
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(){
  const pw=document.getElementById('pw').value,err=document.getElementById('pwerr');
@@ -72,7 +62,7 @@ async function unlock(){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(bundle.iv)},key,b64(bundle.ciphertext));
   const obj=JSON.parse(new TextDecoder().decode(pt));
   D=obj.data;window.SNAP=obj.snapshots;
-  document.getElementById('fresh').textContent='آخرین برداشت: '+D.generated;
+  document.getElementById('hd').classList.remove('hidden');
   render();
  }catch(e){err.textContent='پسورد درست نیست.'}
 }
@@ -86,10 +76,10 @@ function today(){
  const ch=D.channels.filter(c=>c.subs),subs=ch.reduce((s,c)=>s+c.subs,0);
  const top=[...D.items].filter(i=>i.views<1000).sort((a,b)=>b.views-a.views).slice(0,5);
  const viral=D.items.filter(i=>i.views>=1000);
- app().innerHTML=`<h2>امروز در یک نگاه</h2>`+cards([[fa(subs),'مشترک پنج کانال خوانا'],[fa(39),'پست کامل ۲۸ دسامبر'],[fa(92),'پست ۲۶ تا ۲۸ دسامبر (برداشت پایه)'],[fa(270),'پست هفت روز پیش از آن'],['نامعلوم','Trusty Times؛ پیش‌نمایش عمومی ندارد']])
- +`<div class="note"><b>۳ عدد، ۱ شگفتی، ۱ تصمیم.</b> مشترک‌ها در برداشت صبح ۲۹ دسامبر هیچ تغییری نکرده‌اند. شگفتی: «نفتالین» در ۲۸ دسامبر ۷ پست گذاشت، بیش از دو برابر ریتم دو روز قبلش، بی‌آنکه مشترکش تکان بخورد. تصمیم منتظر حسن: برداشت روزانه خودکار شود یا اول چارچوب مرور شود.</div>`
+ app().innerHTML=cards([[fa(subs),'مشترک پنج کانال خوانا'],[fa(39),'پست کامل ۲۸ دسامبر'],[fa(92),'پست ۲۶ تا ۲۸ دسامبر (برداشت پایه)'],[fa(270),'پست هفت روز پیش از آن'],['نامعلوم','Trusty Times؛ پیش‌نمایش عمومی ندارد']])
+ +``
  +`<h2>پربازدیدترین پست‌های معمول پایه</h2>`+itemTable(top)
- +`<h2>جهش‌ها، جدا از میانگین</h2><p>${viral.map(i=>`${i.channel}: ${fa(i.views)} بازدید — ${i.topic}`).join('<br>')}</p><p class="lbl">این جهش‌ها از جنس فوروارد و انتشار بیرونی‌اند؛ در همهٔ این نظام میانه مبناست، نه میانگین.</p>`;
+ +`<h2>جهش‌ها</h2><p>${viral.map(i=>`${i.channel}: ${fa(i.views)} بازدید — ${i.topic}`).join('<br>')}</p>`;
 }
 function itemTable(list){
  return `<table><tr><th>کانال</th><th>تاریخ</th><th>موضوع</th><th>قالب</th><th>بازدید</th><th>واکنش</th></tr>`+
@@ -99,31 +89,30 @@ function daily(){
  const max=Math.max(...Object.values(D.daily).flat().filter(x=>x!=null));
  let h=`<h2>تولید روزانهٔ هر کانال</h2><table><tr><th>کانال</th>${D.daily_dates.map(d=>`<th>${fa(d.slice(5))}</th>`).join('')}</tr>`;
  for(const c of D.channels){const row=D.daily[c.name]||[];h+=`<tr><td>${c.name}</td>${row.map(v=>`<td>${v==null?'نامعلوم':fa(v)}</td>`).join('')}</tr>`}
- h+=`</table><p class="lbl">۲۸ دسامبر در برداشت پایه ناتمام بود؛ تولید کامل آن روز در برداشت صبح ۲۹ دسامبر ۳۹ پست شد: Banker ‏۷، Eco ‏۷، Petro ‏۱۰، Movie ‏۸ و نفتالین ۷.</p>`;
+ h+=`</table>`;
  h+=`<h2>جمع تولید هر روز، پنج کانال خوانا</h2>`;
  D.daily_dates.forEach((d,i)=>{const s=D.channels.reduce((a,c)=>a+((D.daily[c.name]||[])[i]||0),0);
   h+=`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="min-width:90px">${fa(d)}</span><div class="bar" style="flex:1"><i style="width:${s/60*100}%"></i></div><b>${fa(s)}</b></div>`});
  app().innerHTML=h;
 }
 function weekly(){
- let h=`<h2>هفتهٔ شنبه تا جمعه</h2><p>مقایسهٔ سه روز ۲۶ تا ۲۸ دسامبر با هفت روز پیش از آن. هفتهٔ کامل وقتی از برداشت روزانه پر شود، همین‌جا خودکار ساخته می‌شود.</p><table><tr><th>کانال</th><th>مشترک</th><th>پست ۲۶–۲۸</th><th>پست ۱۹–۲۵</th><th>میانگین روزانهٔ هفتهٔ پیش</th><th>میانهٔ بازدید</th><th>میانهٔ واکنش</th></tr>`;
+ let h=`<table><tr><th>کانال</th><th>مشترک</th><th>پست ۲۶–۲۸</th><th>پست ۱۹–۲۵</th><th>میانگین روزانهٔ هفتهٔ پیش</th><th>میانهٔ بازدید</th><th>میانهٔ واکنش</th></tr>`;
  for(const c of D.channels)h+=`<tr><td>${c.name}</td><td>${fa(c.subs)}</td><td>${fa(c.posts_cur)}</td><td>${fa(c.posts_prev)}</td><td>${c.posts_prev?fa((c.posts_prev/7).toFixed(1)):'نامعلوم'}</td><td>${fa(c.med_views)}</td><td>${fa(c.med_react)}</td></tr>`;
- app().innerHTML=h+`</table><div class="note">تولید بالاست و مخاطب کوچک است: میانهٔ بازدید Eco Times ‏۴۱ است با ۹۴ مشترک. «نفتالین» تنها کانالی است که تولیدش بالا رفته و میانهٔ واکنشش با Eco برابر و از همه بالاتر است. هیچ کانالی در بیویش به nabz365.com پیوند نداده است.</div>`;
+ app().innerHTML=h+`</table>`;
 }
 function monthly(){
- app().innerHTML=`<h2>ماهانه</h2><p>نمای ماهانه از همان برداشت روزانه ساخته می‌شود و برای پرشدن به یک ماه داده نیاز دارد؛ از ۲۸ دسامبر شروع شده‌ایم. تا آن وقت، این صفحه چارچوب ماهانه را نشان می‌دهد، نه عدد ساختگی.</p>`
- +cards([['رشد و وفاداری','مشترک و تغییر خالص و برگشتن مخاطب'],['سبد محتوا','موضوع و قالب: سرمایه‌گذاری، نگه‌داری، توقف'],['آرشیو ماندگار','خبرهای همیشه‌سبز و زنده‌کردن دوباره'],['سایت','سئو، سرعت و مسیر ورود از شبکه‌های اجتماعی']])
- +`<p>در پایان هر ماه: بازبینی هدف‌ها، کامل‌بودن برچسب‌ها، ممیزی کیفیت و خطر پلتفرم‌ها.</p>`;
+ app().innerHTML=cards([['رشد و وفاداری','مشترک و تغییر خالص و برگشتن مخاطب'],['سبد محتوا','موضوع و قالب: سرمایه‌گذاری، نگه‌داری، توقف'],['آرشیو ماندگار','خبرهای همیشه‌سبز و زنده‌کردن دوباره'],['سایت','سئو، سرعت و مسیر ورود از شبکه‌های اجتماعی']])
+ ;
 }
 function channels(){
- let h=`<h2>کارنامهٔ کانال‌ها</h2><div class="grid">`;
+ let h=`<div class="grid">`;
  for(const c of D.channels){
   const items=D.items.filter(i=>i.channel===c.name&&i.views<1000);
   h+=`<div class="card"><b>${c.name}</b><div class="lbl" dir="ltr" style="text-align:right">${c.handle}</div>
   <div class="big">${fa(c.subs)}</div><div class="lbl">مشترک</div>
   <p>میانهٔ بازدید: ${fa(c.med_views)}<br>میانهٔ واکنش: ${fa(c.med_react)}<br>پست بررسی‌شده: ${fa(items.length)}<br>پیوند اینستاگرام در بیو: ${c.ig}</p></div>`;
  }
- app().innerHTML=h+`</div><div class="note">Trusty Times پیش‌نمایش عمومی ندارد؛ از بیرون نامرئی است و عددهایش نامعلوم‌اند، نه صفر. پیوند بیوی Banker و Petro با نشانی‌هایی که اول داده شد نمی‌خواند؛ اینستاگرام تا تأیید حسن متوقف است.</div>`;
+ app().innerHTML=h+`</div>`;
 }
 function instagram(){
  const ig=D.instagram||{};
@@ -132,7 +121,7 @@ function instagram(){
  const typeFa=t=>t==='video'?'ویدئو':t==='carousel'?'چندعکسی':'عکس';
  const postRows=list=>(list||[]).map(b=>`<tr><td>${fa((b.created_at||'').slice(0,10))}</td><td><a href="${b.url}" target="_blank" rel="noopener">${esc(b.caption)}</a>${b.location?` <span class="tag">${esc(b.location)}</span>`:''}</td><td>${typeFa(b.media_type)}</td><td>${fa(b.likes)}</td><td>${fa(b.comments)}</td><td>${fa(b.play_count)}</td></tr>`).join('');
  let h=`<h2>اینستاگرام، برداشت عمومی ${fa((ig.observed_at_tehran||'').slice(0,16).replace('T',' '))}</h2>`
- +`<p class="lbl">برداشت ساعتی مشخصات و تازه‌ترین پست‌ها و برداشت روزانهٔ همهٔ پست‌ها، با یک حساب عادی و بدون دسترسی مدیریت؛ متن دیدگاه‌ها، نام دیدگاه‌گذاران و پسندکنندگان و مکان پست هم هر جا ثبت شده باشد ذخیره می‌شود. دنبال‌کننده‌ها جمع ناخالص‌اند و هم‌پوشانی صفحه‌ها اندازه‌گیری نشده؛ عدد یکتا نیست. نرخ درگیری یعنی میانهٔ (پسند+دیدگاه) هر پست نسبت به دنبال‌کننده، به درصد.</p>`
+ 
  +`<h2>مقایسهٔ شش صفحه</h2><table><tr><th>صفحه</th><th>دنبال‌کننده</th><th>رشد از اولین برداشت</th><th>پست</th><th>میانهٔ پسند</th><th>میانگین پسند</th><th>میانهٔ دیدگاه</th><th>میانهٔ بازدید ویدئو</th><th>میانگین بازدید</th><th>نرخ درگیری ٪</th></tr>`;
  for(const p of pages)h+=`<tr><td>${p.brand} <span dir="ltr">${p.handle}</span>${p.verified?' ✓':''}</td><td>${fa(p.followers)}</td><td>${p.followers_since_first==null?'نامعلوم':fa(p.followers_since_first)}</td><td>${fa(p.posts_count)}</td><td>${fa(p.med_likes)}</td><td>${fa(p.mean_likes)}</td><td>${fa(p.med_comments)}</td><td>${fa(p.med_views)}</td><td>${fa(p.mean_views)}</td><td>${fa(p.engagement_rate_med_pct)}</td></tr>`;
  h+=`</table>`;
@@ -148,12 +137,12 @@ function instagram(){
   h+=`<h3>بهترین پست‌ها</h3><table><tr><th>تاریخ</th><th>متن</th><th>قالب</th><th>پسند</th><th>دیدگاه</th><th>بازدید</th></tr>${postRows(p.best_posts)}</table>`;
   h+=`<h3>ضعیف‌ترین پست‌ها</h3><table><tr><th>تاریخ</th><th>متن</th><th>قالب</th><th>پسند</th><th>دیدگاه</th><th>بازدید</th></tr>${postRows(p.worst_posts)}</table>`;
  }
- h+=`<div class="note">دسترسی، ذخیره، اشتراک‌گذاری، بازدید نمایه و ترکیب مخاطب از بیرون دیده نمی‌شود و در این صفحه نیست؛ آن‌ها آمار داخلی صفحه‌اند. عدد نامعلوم یعنی دیده نمی‌شود، نه صفر. میانگین بازدید را با میانه‌اش بخوان؛ یک ویدئوی جهشی میانگین را می‌کشد بالا.</div>`;
+ h+=``;
  app().innerHTML=h;
 }
 
 function items(){
- app().innerHTML=`<h2>کاوشگر محتوا</h2><div class="filters">
+ app().innerHTML=`<div class="filters">
  <input id="q" placeholder="جست‌وجو در موضوع…" oninput="drawItems()">
  <select id="ch" onchange="drawItems()"><option value="">همهٔ کانال‌ها</option>${[...new Set(D.items.map(i=>i.channel))].map(c=>`<option>${c}</option>`).join('')}</select>
  <select id="fm" onchange="drawItems()"><option value="">همهٔ قالب‌ها</option>${[...new Set(D.items.map(i=>i.format))].map(c=>`<option>${c}</option>`).join('')}</select>
@@ -169,23 +158,18 @@ function analysis(){
  const grp=(key)=>{const m={};it.forEach(i=>{const k=key(i);(m[k]=m[k]||[]).push(i)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
  const tbl=(title,rows)=>`<h2>${title}</h2><table><tr><th>گروه</th><th>تعداد</th><th>میانهٔ بازدید</th><th>میانهٔ واکنش</th><th>واکنش در هزار بازدید</th></tr>`+
   rows.map(([k,v])=>`<tr><td>${k}</td><td>${fa(v.length)}</td><td>${fa(med(v.map(i=>i.views)))}</td><td>${fa(med(v.map(i=>i.reactions)))}</td><td>${fa(Math.round(med(v.map(i=>i.views?i.reactions/i.views*1000:0))))}</td></tr>`).join('')+`</table>`;
- let h=`<p class="lbl">همهٔ این تحلیل‌ها از دادهٔ عمومی پایه است؛ خانه‌های کم‌تعداد را با احتیاط بخوان.</p>`;
+ let h='';
  h+=tbl('قالب محتوا',grp(i=>i.format));
  h+=tbl('ساعت انتشار',grp(i=>{const hh=parseInt(i.time);return hh<6?'نیمه‌شب تا ۶':hh<12?'۶ تا ۱۲':hh<18?'۱۲ تا ۱۸':'۱۸ تا نیمه‌شب'}));
  h+=tbl('سهم دسترسی هر کانال',D.channels.filter(c=>c.subs).map(c=>[c.name+'؛ میانهٔ بازدید به مشترک',it.filter(i=>i.channel===c.name).map(i=>({...i,views:Math.round(i.views/c.subs*100)}))]).map(([k,v])=>[k+' (درصد)',v]));
  const words={};it.forEach(i=>i.topic.split(/\s+/).forEach(w=>{if(w.length>3)words[w]=(words[w]||0)+1}));
  h+=`<h2>واژه‌های پرتکرار موضوع‌ها</h2><p>${Object.entries(words).sort((a,b)=>b[1]-a[1]).slice(0,25).map(([w,n])=>`<span class="tag">${w} ${fa(n)}</span>`).join(' ')}</p>`;
- h+=`<div class="note">خوانش: ویدئو کم است ولی جهش‌ها از ویدئو آمده‌اند؛ واکنش در هزار بازدید برای «نفتالین» و Movie از بقیه بالاتر است، یعنی مخاطب کوچکشان گرم‌تر است. ساعت انتشار را با تعداد هر خانه بخوان، نه به تنهایی.</div>`;
+ h+=``;
  app().innerHTML=h;
 }
 
 function methods(){
- app().innerHTML=`<h2>روش و تعریف‌ها</h2>
- <p><b>واحد تحلیل</b> تک‌تک محتواست و هر عدد در سن‌های ۱ ساعت، ۶ ساعت، ۲۴ ساعت، ۷۲ ساعت، ۷ روز و ۳۰ روز برداشت می‌شود؛ مقایسه فقط در سن برابر معتبر است.</p>
- <p><b>سهم دسترسی</b> یعنی بازدید تقسیم بر مشترک هنگام انتشار. <b>تعامل به ازای هر هزار بازدید</b> یعنی واکنش تقسیم بر بازدید ضربدر هزار. <b>چند برابر مبنا</b> یعنی عملکرد محتوا تقسیم بر میانهٔ ۲۸ روزهٔ همان کانال و قالب.</p>
- <p><b>قاعدهٔ نویز:</b> مخرج کمتر از ۲۵ فقط توصیف می‌شود و رتبه نمی‌گیرد؛ ۲۵ تا ۱۰۰ فقط حرکت‌های دست‌کم دوبرابری معنا دارند.</p>
- <p><b>منبع:</b> پیش‌نمایش عمومی تلگرام، بدون لاگین. بازدیدهای هزارتایی گرد شده‌اند. فوروارد و منبع بازدید و آمار داخلی اینستاگرام به دسترسی مدیریتی نیاز دارند و در این صفحه نیستند.</p>
- <p><b>سایت nabz365.com:</b> وردپرسی، ۱۹ بخش موضوعی، تنها پیوند اجتماعی صفحهٔ اصلی t.me/nabz365 است. شمارش خبرهای روزهای اخیر هنوز در دست تکمیل است.</p>`;
+ app().innerHTML=`<p>عدد نامعلوم یعنی دیده نمی‌شود، نه صفر. میانه مبناست، نه میانگین. نرخ درگیری یعنی میانهٔ (پسند+دیدگاه) هر پست نسبت به دنبال‌کننده، به درصد.</p>`;
 }
 </script>
 </body>
