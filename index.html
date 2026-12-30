@@ -55,7 +55,7 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 40px}
 <p id="pwerr" style="color:var(--bad)"></p>
 </div>
 </main>
-<footer>دادهٔ عمومی، بدون لاگین. عدد نامعلوم یعنی دیده نمی‌شود، نه صفر. اینستاگرام تا روشن‌شدن نشانی صفحه‌ها متوقف است و عددی از آن در این صفحه نیست. تبلیغ پولی، درآمد، هزینهٔ تولید و نویسندهٔ محتوا بیرون از این نظام‌اند.</footer>
+<footer>دادهٔ عمومی؛ تلگرام بدون لاگین و اینستاگرام با یک حساب عادی و بدون دسترسی مدیریت. عدد نامعلوم یعنی دیده نمی‌شود، نه صفر. تبلیغ پولی، درآمد، هزینهٔ تولید و نویسندهٔ محتوا بیرون از این نظام‌اند.</footer>
 </div>
 <script>
 const fa=n=>n==null?'نامعلوم':Number(n).toLocaleString('fa-IR');
@@ -126,10 +126,20 @@ function channels(){
  app().innerHTML=h+`</div><div class="note">Trusty Times پیش‌نمایش عمومی ندارد؛ از بیرون نامرئی است و عددهایش نامعلوم‌اند، نه صفر. پیوند بیوی Banker و Petro با نشانی‌هایی که اول داده شد نمی‌خواند؛ اینستاگرام تا تأیید حسن متوقف است.</div>`;
 }
 function instagram(){
- const ig=D.instagram||[];
- let h=`<h2>اینستاگرام، برداشت عمومی ${fa(D.instagram_observed||'')}</h2><p class="lbl">دنبال‌کننده‌ها جمع ناخالص‌اند و هم‌پوشانی صفحه‌ها اندازه‌گیری نشده؛ عدد یکتا نیست.</p><table><tr><th>صفحه</th><th>دنبال‌کننده</th><th>پست</th><th>میانهٔ لایک ۶ پست اخیر</th><th>بهترین پست اخیر</th></tr>`;
- for(const p of ig){const likes=p.recent.map(r=>r[2]);h+=`<tr><td>${p.brand} <span dir="ltr">${p.handle}</span>${p.verified?' ✓':''}</td><td>${fa(p.followers)}</td><td>${fa(p.posts)}</td><td>${fa(med(likes))}</td><td>${fa(Math.max(...likes))} لایک</td></tr>`}
- h+=`</table><div class="note">ریل‌های پروندهٔ تراستی جهش اصلی‌اند: Petro ‏۸۶ و Trusty ‏۵۴ لایک، در برابر میانهٔ تک‌رقمی بقیه. دسترسی، ذخیره و اشتراک‌گذاری از بیرون دیده نمی‌شود و در این جدول نیست.</div>`;
+ const ig=D.instagram||{};
+ const pages=ig.pages||[];
+ const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ let h=`<h2>اینستاگرام، برداشت عمومی ${fa((ig.observed_at_tehran||'').slice(0,16).replace('T',' '))}</h2>`
+ +`<p class="lbl">برداشت ساعتی مشخصات و تازه‌ترین پست‌ها و برداشت روزانهٔ همهٔ پست‌ها، با یک حساب عادی و بدون دسترسی مدیریت. دنبال‌کننده‌ها جمع ناخالص‌اند و هم‌پوشانی صفحه‌ها اندازه‌گیری نشده؛ عدد یکتا نیست. میانه‌ها از پست‌های خوانده‌شده در آخرین برداشت‌اند و جهش‌های بازدید جدا دیده می‌شوند، نه در میانگین.</p>`
+ +`<table><tr><th>صفحه</th><th>دنبال‌کننده</th><th>پست</th><th>میانهٔ پسند</th><th>میانهٔ دیدگاه</th><th>میانهٔ بازدید ویدئو</th></tr>`;
+ for(const p of pages)h+=`<tr><td>${p.brand} <span dir="ltr">${p.handle}</span>${p.verified?' ✓':''}</td><td>${fa(p.followers)}</td><td>${fa(p.posts_count)}</td><td>${fa(p.med_likes)}</td><td>${fa(p.med_comments)}</td><td>${fa(p.med_views)}</td></tr>`;
+ h+=`</table>`;
+ for(const p of pages){
+  h+=`<h2>${p.brand} — بهترین پست‌ها</h2><table><tr><th>تاریخ</th><th>متن</th><th>قالب</th><th>پسند</th><th>دیدگاه</th><th>بازدید</th></tr>`;
+  for(const b of p.best_posts||[])h+=`<tr><td>${fa((b.created_at||'').slice(0,10))}</td><td><a href="${b.url}" target="_blank" rel="noopener">${esc(b.caption)}</a></td><td>${b.media_type==='video'?'ویدئو':b.media_type==='carousel'?'چندعکسی':'عکس'}</td><td>${fa(b.likes)}</td><td>${fa(b.comments)}</td><td>${fa(b.play_count)}</td></tr>`;
+  h+=`</table>`;
+ }
+ h+=`<div class="note">دسترسی، ذخیره، اشتراک‌گذاری، بازدید نمایه و ترکیب مخاطب از بیرون دیده نمی‌شود و در این صفحه نیست؛ آن‌ها آمار داخلی صفحه‌اند. عدد نامعلوم یعنی دیده نمی‌شود، نه صفر.</div>`;
  app().innerHTML=h;
 }
 
