@@ -129,17 +129,26 @@ function instagram(){
  const ig=D.instagram||{};
  const pages=ig.pages||[];
  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const typeFa=t=>t==='video'?'ویدئو':t==='carousel'?'چندعکسی':'عکس';
+ const postRows=list=>(list||[]).map(b=>`<tr><td>${fa((b.created_at||'').slice(0,10))}</td><td><a href="${b.url}" target="_blank" rel="noopener">${esc(b.caption)}</a>${b.location?` <span class="tag">${esc(b.location)}</span>`:''}</td><td>${typeFa(b.media_type)}</td><td>${fa(b.likes)}</td><td>${fa(b.comments)}</td><td>${fa(b.play_count)}</td></tr>`).join('');
  let h=`<h2>اینستاگرام، برداشت عمومی ${fa((ig.observed_at_tehran||'').slice(0,16).replace('T',' '))}</h2>`
- +`<p class="lbl">برداشت ساعتی مشخصات و تازه‌ترین پست‌ها و برداشت روزانهٔ همهٔ پست‌ها، با یک حساب عادی و بدون دسترسی مدیریت. دنبال‌کننده‌ها جمع ناخالص‌اند و هم‌پوشانی صفحه‌ها اندازه‌گیری نشده؛ عدد یکتا نیست. میانه‌ها از پست‌های خوانده‌شده در آخرین برداشت‌اند و جهش‌های بازدید جدا دیده می‌شوند، نه در میانگین.</p>`
- +`<table><tr><th>صفحه</th><th>دنبال‌کننده</th><th>پست</th><th>میانهٔ پسند</th><th>میانهٔ دیدگاه</th><th>میانهٔ بازدید ویدئو</th></tr>`;
- for(const p of pages)h+=`<tr><td>${p.brand} <span dir="ltr">${p.handle}</span>${p.verified?' ✓':''}</td><td>${fa(p.followers)}</td><td>${fa(p.posts_count)}</td><td>${fa(p.med_likes)}</td><td>${fa(p.med_comments)}</td><td>${fa(p.med_views)}</td></tr>`;
+ +`<p class="lbl">برداشت ساعتی مشخصات و تازه‌ترین پست‌ها و برداشت روزانهٔ همهٔ پست‌ها، با یک حساب عادی و بدون دسترسی مدیریت؛ متن دیدگاه‌ها، نام دیدگاه‌گذاران و پسندکنندگان و مکان پست هم هر جا ثبت شده باشد ذخیره می‌شود. دنبال‌کننده‌ها جمع ناخالص‌اند و هم‌پوشانی صفحه‌ها اندازه‌گیری نشده؛ عدد یکتا نیست. نرخ درگیری یعنی میانهٔ (پسند+دیدگاه) هر پست نسبت به دنبال‌کننده، به درصد.</p>`
+ +`<h2>مقایسهٔ شش صفحه</h2><table><tr><th>صفحه</th><th>دنبال‌کننده</th><th>رشد از اولین برداشت</th><th>پست</th><th>میانهٔ پسند</th><th>میانگین پسند</th><th>میانهٔ دیدگاه</th><th>میانهٔ بازدید ویدئو</th><th>میانگین بازدید</th><th>نرخ درگیری ٪</th></tr>`;
+ for(const p of pages)h+=`<tr><td>${p.brand} <span dir="ltr">${p.handle}</span>${p.verified?' ✓':''}</td><td>${fa(p.followers)}</td><td>${p.followers_since_first==null?'نامعلوم':fa(p.followers_since_first)}</td><td>${fa(p.posts_count)}</td><td>${fa(p.med_likes)}</td><td>${fa(p.mean_likes)}</td><td>${fa(p.med_comments)}</td><td>${fa(p.med_views)}</td><td>${fa(p.mean_views)}</td><td>${fa(p.engagement_rate_med_pct)}</td></tr>`;
  h+=`</table>`;
  for(const p of pages){
-  h+=`<h2>${p.brand} — بهترین پست‌ها</h2><table><tr><th>تاریخ</th><th>متن</th><th>قالب</th><th>پسند</th><th>دیدگاه</th><th>بازدید</th></tr>`;
-  for(const b of p.best_posts||[])h+=`<tr><td>${fa((b.created_at||'').slice(0,10))}</td><td><a href="${b.url}" target="_blank" rel="noopener">${esc(b.caption)}</a></td><td>${b.media_type==='video'?'ویدئو':b.media_type==='carousel'?'چندعکسی':'عکس'}</td><td>${fa(b.likes)}</td><td>${fa(b.comments)}</td><td>${fa(b.play_count)}</td></tr>`;
+  h+=`<h2>${p.brand}</h2>`;
+  h+=`<table><tr><th>نوع محتوا</th><th>تعداد</th><th>میانهٔ پسند</th><th>میانهٔ دیدگاه</th><th>میانهٔ بازدید</th></tr>`;
+  for(const [t,v] of Object.entries(p.by_type||{}))h+=`<tr><td>${typeFa(t)}</td><td>${fa(v.count)}</td><td>${fa(v.med_likes)}</td><td>${fa(v.med_comments)}</td><td>${fa(v.med_views)}</td></tr>`;
+  h+=`</table><table><tr><th>ساعت انتشار</th><th>تعداد</th><th>میانهٔ پسند</th><th>میانهٔ بازدید</th></tr>`;
+  for(const [t,v] of Object.entries(p.by_hour||{}))h+=`<tr><td>${t}</td><td>${fa(v.count)}</td><td>${fa(v.med_likes)}</td><td>${fa(v.med_views)}</td></tr>`;
   h+=`</table>`;
+  if((p.top_hashtags||[]).length)h+=`<p>هشتگ‌های پرکاربرد: ${p.top_hashtags.map(([t,n])=>`<span class="tag">#${esc(t)} ${fa(n)}</span>`).join(' ')}</p>`;
+  if((p.outliers||[]).length)h+=`<h3>ویدئوهای ناهنجار، جدا از میانه</h3><table><tr><th>تاریخ</th><th>متن</th><th>قالب</th><th>پسند</th><th>دیدگاه</th><th>بازدید</th></tr>${postRows(p.outliers)}</table>`;
+  h+=`<h3>بهترین پست‌ها</h3><table><tr><th>تاریخ</th><th>متن</th><th>قالب</th><th>پسند</th><th>دیدگاه</th><th>بازدید</th></tr>${postRows(p.best_posts)}</table>`;
+  h+=`<h3>ضعیف‌ترین پست‌ها</h3><table><tr><th>تاریخ</th><th>متن</th><th>قالب</th><th>پسند</th><th>دیدگاه</th><th>بازدید</th></tr>${postRows(p.worst_posts)}</table>`;
  }
- h+=`<div class="note">دسترسی، ذخیره، اشتراک‌گذاری، بازدید نمایه و ترکیب مخاطب از بیرون دیده نمی‌شود و در این صفحه نیست؛ آن‌ها آمار داخلی صفحه‌اند. عدد نامعلوم یعنی دیده نمی‌شود، نه صفر.</div>`;
+ h+=`<div class="note">دسترسی، ذخیره، اشتراک‌گذاری، بازدید نمایه و ترکیب مخاطب از بیرون دیده نمی‌شود و در این صفحه نیست؛ آن‌ها آمار داخلی صفحه‌اند. عدد نامعلوم یعنی دیده نمی‌شود، نه صفر. میانگین بازدید را با میانه‌اش بخوان؛ یک ویدئوی جهشی میانگین را می‌کشد بالا.</div>`;
  app().innerHTML=h;
 }
 
