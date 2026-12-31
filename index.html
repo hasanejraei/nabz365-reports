@@ -369,13 +369,50 @@ function alertsTab(){
  +`<h2>زیر نظر: همهٔ رسانه‌ها و پلتفرم‌ها</h2>`+tbl(['رسانه','پلتفرم','آخرین پست','سکوت','میانهٔ درگیری سه روز آخر','میانهٔ پیش از آن','جهش سه روز گذشته'],watch)
  +insightHtml(posts,prevOk(),'بازهٔ فیلترشده');
 }
+function sitePosts(){return ((D.site||{}).posts)||[]}
+function siteInRange(list){const [a,b]=rangeBounds();return list.filter(x=>x.d>=a&&x.d<=b)}
 function siteTab(){
- app().innerHTML=`<h2>سایت نبض ۳۶۵</h2><p class="lbl">فیلتر فعلی: ${scopeLbl()} · تا وقتی دادهٔ سایت وصل نشده، فیلتر روی این تب عددی را عوض نمی‌کند.</p>
- <p>دادهٔ سایت هنوز به گزارش وصل نشده است و عددی برایش نشان نمی‌دهیم تا ساختگی نباشد.</p>
- ${cards([['خوانده نشد','بازدید سایت'],['خوانده نشد','خبر در بازه'],['۱۹','بخش موضوعی دیده‌شده در بررسی ۸ دی'],['۱','پیوند اجتماعی صفحهٔ اصلی در همان بررسی']])}
- <div class="panel analysis-box"><h2 style="margin-top:0">آنچه از بررسی دستی می‌دانیم</h2>
- <p>در بررسی ۸ دی ۱۴۰۵ از کروم حسن، سایت وردپرسی و راست‌به‌چپ بود، ۱۹ بخش موضوعی داشت و تنها پیوند اجتماعی صفحهٔ اصلی‌اش کانال تلگرام «نبض ۳۶۵» بود؛ پیوندی به شش کانال تلگرام و صفحه‌های اینستاگرام شبکه دیده نشد. این یعنی خوانندهٔ سایت راه آماده‌ای به بقیهٔ شبکه ندارد و برعکس. در آخرین بررسی‌ها نام دامنه از هیچ مسیری باز نمی‌شد، پس بود و نبود گوگل آنالیتیکس هنوز معلوم نیست و شمار خبرهای بازه‌ها خوانده نشده است.</p></div>
- <p>برنامهٔ اتصال: تولید خبر از راه عمومی وردپرس خوانده می‌شود؛ بازدید و رفتار خواننده از گوگل آنالیتیکس با دسترسی «فقط مشاهده» و کلمه‌های جست‌وجو از سرچ کنسول با همان دسترسی. به محض وصل شدن، سایت مثل بقیهٔ رسانه‌ها در گزارش کامل، فیلترها و تحلیل‌ها می‌نشیند و این تب از جای‌نگه‌دار به صفحهٔ واقعی تبدیل می‌شود.</p>`;
+ const site=D.site||{},all=sitePosts();
+ if(!all.length){app().innerHTML=`<h2>سایت نبض ۳۶۵</h2><p>دادهٔ تولید سایت هنوز در بستهٔ گزارش نیست؛ برداشت بعدی اینستاگرام آن را می‌آورد. عدد ساختگی نشان نمی‌دهیم.</p>`;return}
+ const list=siteInRange(all);
+ const last=all.map(x=>x.d).sort().pop(),today=all.filter(x=>x.d===last);
+ const week=all.filter(x=>x.d>=shift(last,-6)&&x.d<=last);
+ const monthKey=jalaliKey(last),month=all.filter(x=>jalaliKey(x.d)===monthKey);
+ const prevMonthKey=jalaliKey(shift(last,-32));
+ const prevMonth=all.filter(x=>jalaliKey(x.d)===prevMonthKey);
+ const [a,b]=rangeBounds();
+ const dates=datesBetween(a==='0000-01-01'?all.map(x=>x.d).sort()[0]:a,b,31);
+ const perDay=dates.map(d=>list.filter(x=>x.d===d).length);
+ const mx=Math.max(1,...perDay),W=900,H=200,pad=34,bw=(W-pad*2)/Math.max(1,dates.length);
+ let bars='';
+ dates.forEach((d,i)=>{const v=perDay[i],h=(v/mx)*(H-56);
+  bars+=`<rect x="${(pad+i*bw+bw*0.18).toFixed(1)}" y="${(H-28-h).toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="#0e5a6d"><title>${faDate(d)}: ${fa(v)} خبر</title></rect>`
+  +`<text x="${(pad+i*bw+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" class="axis">${faDay(d)}</text>`
+  +`<text x="${(pad+i*bw+bw/2).toFixed(1)}" y="${(H-34-h).toFixed(1)}" text-anchor="middle" class="axis bold">${fa(v)}</text>`});
+ const catCount={};list.forEach(x=>(x.cats||[]).forEach(c=>catCount[c]=(catCount[c]||0)+1));
+ const catRows=Object.entries(catCount).sort((x,y)=>y[1]-x[1])
+  .map(([c,n])=>`<tr><td>${esc(c)}</td><td>${fa(n)}</td><td>${list.length?fa(Math.round(n/list.length*100))+'٪':'—'}</td></tr>`);
+ const tagCount={};list.forEach(x=>(x.tags||[]).forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+ const topTags=Object.entries(tagCount).sort((x,y)=>y[1]-x[1]).slice(0,12);
+ const silentDays=dates.filter((d,i)=>perDay[i]===0).length;
+ const lines=[`در ${rangeLbl()} ${fa(list.length)} خبر روی سایت منتشر شده است؛ تازه‌ترین روز داده ${faDate(last)} با ${fa(today.length)} خبر است.`,
+  `هفت روز گذشته ${fa(week.length)} خبر و ماه جاری شمسی (${jalaliMonthLbl(last)}) تا اینجا ${fa(month.length)} خبر دارد${prevMonth.length?`؛ ماه پیش از آن ${fa(prevMonth.length)} خبر بود`:''}.`];
+ if(catRows.length)lines.push(`پرتولیدترین بخش در این بازه «${esc(Object.entries(catCount).sort((x,y)=>y[1]-x[1])[0][0])}» است.`);
+ if(silentDays)lines.push(`در ${fa(silentDays)} روز از این بازه هیچ خبری روی سایت نیامده است؛ انتشار سایت دسته‌ای و نامنظم است، نه روزانهٔ یکدست.`);
+ lines.push('بازدید و رفتار خواننده هنوز خوانده نمی‌شود: کد گوگل آنالیتیکس روی سایت نصب شده، ولی دسترسی «فقط مشاهده» برای خواندن داده‌اش هنوز داده نشده است؛ تا آن وقت عدد بازدید حدس زده نمی‌شود.');
+ let h=`<h2>سایت نبض ۳۶۵، رسانهٔ هفتم شبکه</h2><p class="lbl">${rangeLbl()} · تولید خبر از راه عمومی وردپرس خوانده می‌شود؛ آخرین برداشت سایت: ${site.collected_at?faDate(site.collected_at.slice(0,10))+' '+faT(site.collected_at.slice(11,16)):'خوانده نشد'} · فیلتر رسانه و پلتفرم روی این تب اثر ندارد، چون سایت رسانهٔ جدا از شش برند است.</p>`;
+ h+=cards([[fa(today.length),'خبر تازه‌ترین روز، '+faDate(last)],[fa(week.length),'خبر هفت روز گذشته'],
+  [fa(month.length),'خبر '+jalaliMonthLbl(last)+' تا اینجا'],[fa(list.length),'خبر در '+rangeLbl()],
+  [fa(site.total!=null?site.total:all.length),'همهٔ خبرهای سایت'],['خوانده نشد','بازدید، در انتظار دسترسی آنالیتیکس']]);
+ h+=`<div class="mini-panel chart"><h2>تولید روزانهٔ سایت، ${rangeLbl()}</h2><svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${bars}</svg></div>`;
+ h+=`<div class="cols"><div><h2>تولید به بخش موضوعی در بازه</h2>${catRows.length?tbl(['بخش','خبر','سهم از خبرهای بازه'],catRows):'<p class="lbl">در این بازه خبری نیست.</p>'}</div>`
+  +`<div><h2>برچسب‌های پرتکرار در بازه</h2>${topTags.length?tbl(['برچسب','خبر'],topTags.map(([t,n])=>`<tr><td>${esc(t)}</td><td>${fa(n)}</td></tr>`)):'<p class="lbl">برچسبی در این بازه خوانده نشد.</p>'}</div></div>`;
+ h+=`<h2>تازه‌ترین خبرهای سایت در بازه</h2>`+(list.length?tbl(['زمان','عنوان','بخش'],
+  [...list].sort((x,y)=>(y.d+y.t).localeCompare(x.d+x.t)).slice(0,20).map(x=>
+   `<tr><td>${faDate(x.d)}<br><span class="lbl">${faT(x.t)}</span></td><td><a href="${esc(x.link||'#')}" target="_blank" rel="noopener">${esc(x.title||'—')}</a>${x.excerpt?`<br><span class="lbl">${esc(x.excerpt.slice(0,120))}</span>`:''}</td><td>${esc((x.cats||[]).join('، ')||'—')}</td></tr>`))
+  :'<p class="lbl">در این بازه خبری روی سایت نیست.</p>');
+ h+=`<div class="panel analysis-box"><h2 style="margin-top:0">خوانش سایت</h2><p>${lines.join(' ')}</p></div>`;
+ app().innerHTML=h;
 }
 function mediaRows(){
  const pages=(D.instagram||{}).pages||[];
@@ -469,6 +506,7 @@ function home(){
  if(F.platform!=='ig')kpi.push([fa(s.medVtg),'میانهٔ بازدید تلگرام، بدون جهش‌ها'],[fa(s.medRtg),'میانهٔ واکنش تلگرام']);
  if(F.platform!=='tg')kpi.push([fa(s.medRig),'میانهٔ پسند اینستاگرام'],[fa(s.medVig),'میانهٔ بازدید ویدئوی اینستاگرام']);
  kpi.push([fa(s.viral),'پست بالای ۱٬۰۰۰ بازدید در بازه'],[fa((D.posts||[]).length),'همهٔ پست‌های خوانده‌شده']);
+ if(!F.media&&!F.platform&&sitePosts().length)kpi.push([fa(siteInRange(sitePosts()).length),'خبر سایت در بازه، رسانهٔ هفتم']);
  let h=`<div class="kpis">${kpi.map(([v,l])=>`<div class="kpi"><div class="big">${v}</div><div class="lbl">${l}</div></div>`).join('')}</div>`;
  if(F.range==='30'&&!prev)h+=`<p class="lbl">تغییر نسبت به دورهٔ قبل نشان داده نمی‌شود، چون دادهٔ خوانده‌شده به سی روز پیش از این بازه نمی‌رسد؛ عدد ساختگی نمی‌سازیم.</p>`;
  h+=mediaTiles(rows);
